@@ -1,0 +1,22 @@
+# C++ / CMake
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Makefile
+*.o
+*.obj
+*.exe
+*.out
+*.dSYM/
+# Editor and OS
+.DS_Store
+.vscode/
+.idea/
+# Large generated data and locally exported results
+*.csv
+*.jsonl
+# Never commit secrets
+.env
+.env.*
+!.env.example

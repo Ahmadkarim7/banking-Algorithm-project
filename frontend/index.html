@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banking Dashboard — Demo</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><strong>Banking Dashboard</strong><span class="tag">Class project · Simulated data</span></header>
+  <main>
+    <h1>Account overview</h1>
+    <p class="muted">Frontend starter. These numbers are examples, not live banking data.</p>
+    <section class="cards" aria-label="Account summary">
+      <article class="card"><h2>Checking</h2><p class="balance" id="checking">$2,450.00</p><small>Demo account · 0001</small></article>
+      <article class="card"><h2>Savings</h2><p class="balance" id="savings">$8,000.00</p><small>Demo account · 0002</small></article>
+    </section>
+    <section class="card actions">
+      <h2>Transactions</h2>
+      <p class="muted">Deposit, withdrawal, and transfer controls are planned for the next phase.</p>
+      <div class="buttons"><button disabled>Deposit (planned)</button><button disabled>Withdraw (planned)</button><button disabled>Transfer (planned)</button></div>
+    </section>
+    <section class="card">
+      <h2>Recent activity</h2>
+      <ul id="transactions" aria-label="Sample transaction history"></ul>
+    </section>
+  </main>
+</body>
+</html>

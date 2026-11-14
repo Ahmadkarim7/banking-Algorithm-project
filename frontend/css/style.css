@@ -1,0 +1,17 @@
+:root { font-family: system-ui, -apple-system, sans-serif; color: #202b3a; background: #f5f7fb; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.topbar { display: flex; justify-content: space-between; gap: 1rem; align-items: center; background: #172c50; color: white; padding: 1.2rem max(1.5rem, calc((100vw - 900px) / 2)); }
+.tag { font-size: .8rem; color: #cbd7ea; }
+main { max-width: 900px; margin: 2.5rem auto; padding: 0 1.5rem; }
+h1 { margin-bottom: .2rem; }
+h2 { font-size: 1.12rem; margin-top: 0; }
+.muted, small { color: #647084; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.card { background: white; border: 1px solid #e1e6ef; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.balance { font-size: 2rem; font-weight: 700; margin: .5rem 0; }
+.buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
+button { border: none; background: #dbe3ef; color: #4b5b70; padding: .7rem 1rem; border-radius: 8px; cursor: not-allowed; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { display: flex; justify-content: space-between; padding: .85rem 0; border-bottom: 1px solid #edf0f4; gap: 1rem; }
+li:last-child { border-bottom: none; }
