@@ -1,13 +1,14 @@
 #pragma once
 #include <string>
 
-// One simulated banking transaction; amount is a double for this starter only.
-// If monetary arithmetic is added, prefer integer cents to avoid rounding errors.
+// Represents one transaction from our Kaggle dataset.
 struct Transaction {
     int transactionId;
-    std::string accountNumber;
-    std::string type;
+    int customerId;
+    std::string transactionTimestamp;
     double amount;
-    std::string date;  // YYYY-MM-DD, for easy lexicographic ordering.
-    double balance;
+    std::string merchantCategory;
+    bool isFraud;
+    int year;
+    int month;
 };

@@ -24,7 +24,7 @@ std::size_t DoublyLinkedList::size() const { return size_; }
 void DoublyLinkedList::print() const {
     for (Node* current = head_; current != nullptr; current = current->next) {
         std::cout << "ID " << current->data.transactionId << " | "
-                  << current->data.type << " | " << current->data.amount << '\n';
+                  << current->data.merchantCategory << " | " << current->data.amount << '\n';
     }
 }
 
