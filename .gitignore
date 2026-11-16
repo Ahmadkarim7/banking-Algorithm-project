@@ -20,3 +20,9 @@ Makefile
 .env
 .env.*
 !.env.example
+# Large banking datasets
+/data/*.csv
+
+
+banking_dsa
+bank_account_test
