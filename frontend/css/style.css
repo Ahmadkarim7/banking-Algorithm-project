@@ -11,7 +11,142 @@ h2 { font-size: 1.12rem; margin-top: 0; }
 .card { background: white; border: 1px solid #e1e6ef; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
 .balance { font-size: 2rem; font-weight: 700; margin: .5rem 0; }
 .buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
-button { border: none; background: #dbe3ef; color: #4b5b70; padding: .7rem 1rem; border-radius: 8px; cursor: not-allowed; }
+
+button {
+    border: none;
+    background: #dbe3ef;
+    color: #4b5b70;
+    padding: .7rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
 ul { list-style: none; padding: 0; margin: 0; }
 li { display: flex; justify-content: space-between; padding: .85rem 0; border-bottom: 1px solid #edf0f4; gap: 1rem; }
 li:last-child { border-bottom: none; }
+/* Banking Actions Section */
+.actions label {
+    display: block;
+    font-weight: 600;
+    margin-top: 15px;
+    margin-bottom: 6px;
+}
+
+.actions input,
+.actions select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+.actions input:focus,
+.actions select:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.actions .buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.actions .buttons button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #1e3a5f;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.actions .buttons button:hover {
+    background-color: #285580;
+}
+
+.actions .buttons button:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+.actions .buttons button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+#action-feedback {
+    margin-top: 15px;
+    font-weight: 500;
+    min-height: 20px;
+}
+
+/* Responsive Layout */
+@media (max-width: 600px) {
+    .actions .buttons {
+        flex-direction: column;
+    }
+
+    .actions .buttons button {
+        width: 100%;
+    }
+}
+
+/* Transaction History Button */
+#historyOrderBtn {
+    padding: 12px 20px;
+    margin-bottom: 15px;
+    background-color: #1e3a5f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#historyOrderBtn:hover {
+    background-color: #285580;
+}
+
+#historyOrderBtn:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+#historyOrderBtn:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Transaction Feedback States */
+#action-feedback[data-state="success"],
+#action-feedback[data-state="error"],
+#action-feedback[data-state="loading"] {
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 4px solid;
+}
+
+#action-feedback[data-state="success"] {
+    background-color: #e8f7ed;
+    color: #176338;
+    border-color: #23834c;
+}
+
+#action-feedback[data-state="error"] {
+    background-color: #fff0f0;
+    color: #922525;
+    border-color: #c0392b;
+}
+
+#action-feedback[data-state="loading"] {
+    background-color: #eaf2ff;
+    color: #234c82;
+    border-color: #326bb5;
+}

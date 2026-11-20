@@ -540,7 +540,7 @@ Status options: `Not started`, `In progress`, `Partial starter`, `Completed`, `B
 |---|---|---|---|---|---|---|
 | 0 | Starter ZIP, local run, GitHub and teammate setup | Partial starter | — | — | — | — |
 | 1 | Transaction model and banking rules | Partial starter | — | — | — | — |
-| 2 | Full HTML/CSS/JS dashboard | Partial starter | — | — | — | — |
+| 2 | Full HTML/CSS/JS dashboard | Partial starter | Erick | 2026-11-16 | — | — |
 | 3 | Complete doubly linked list | Partial starter | — | — | — | — |
 | 4 | Vector + four data sizes | Not started | — | — | — | — |
 | 5 | Linear/binary search + merge sort | Partial starter | — | — | — | — |
