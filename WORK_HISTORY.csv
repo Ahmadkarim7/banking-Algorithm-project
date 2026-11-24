@@ -3,4 +3,5 @@ Date,Time (ET),Team Member,Task,Work Completed,Commit Hash
 15, Erick, Task 1 & 3, Partially Completed
 16, Ahmad, Task 1, Completed
 16,10:54PM,Erick,Task 2,frontend app development
-20,5:00PM, Ahmad, Task 3,Doubly linked list and relevant functions implemented 
+20,5:00PM, Ahmad, Task 3,Doubly linked list and relevant functions implemented
+2026-11-23,,Erick,Task 4,"Implemented deterministic datasets (1K, 10K, 100K, 1M), VectorStore, banking transaction generator, and automated tests. Manual C++ tests passed; CMake build verification pending","7413d42; 3821acd; 3adfd0f; b70ce42"
