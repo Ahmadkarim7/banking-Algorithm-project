@@ -1,6 +1,6 @@
 
 #include "DataGenerator.h"
-
+#include "BankAccount.h"
 #include <limits>
 #include <random>
 #include <stdexcept>
@@ -80,4 +80,93 @@ std::vector<Transaction> generateTransactions(
     }
 
     return transactions;
+}
+
+std::vector<BankingTransaction> generateBankingTransactions(
+    std::size_t count,
+    std::uint32_t seed
+) {
+    if (count > static_cast<std::size_t>(
+        std::numeric_limits<int>::max())) {
+        throw std::invalid_argument("Too many transactions");
+    }
+
+    // Two simulated accounts with starting balances in cents
+    BankAccount checking("ACC001", 500000);
+    BankAccount savings("ACC002", 800000);
+
+    std::mt19937 rng(seed);
+
+    std::uniform_int_distribution<int> accountDist(0, 1);
+    std::uniform_int_distribution<int> actionDist(0, 2);
+    std::uniform_int_distribution<int> amountDist(100, 20000);
+
+    std::vector<BankingTransaction> records;
+    records.reserve(count);
+
+    while (records.size() < count) {
+        BankAccount& source =
+            accountDist(rng) == 0 ? checking : savings;
+
+        BankAccount& destination =
+            (&source == &checking) ? savings : checking;
+
+        long long amountCents = amountDist(rng);
+        int action = actionDist(rng);
+
+        std::string date = "2026-11-" +
+            twoDigits(static_cast<int>(records.size() % 28) + 1);
+
+        // Transfer: record both the money leaving and arriving
+        if (action == 2 &&
+            records.size() + 1 < count &&
+            source.transferTo(destination, amountCents)) {
+
+            records.push_back({
+                static_cast<int>(records.size() + 1),
+                source.getAccountNumber(),
+                "Transfer Out",
+                amountCents,
+                date,
+                source.getBalance()
+            });
+
+            records.push_back({
+                static_cast<int>(records.size() + 1),
+                destination.getAccountNumber(),
+                "Transfer In",
+                amountCents,
+                date,
+                destination.getBalance()
+            });
+        }
+        // Withdrawal: only succeeds with sufficient funds
+        else if (action == 1 && source.withdraw(amountCents)) {
+            records.push_back({
+                static_cast<int>(records.size() + 1),
+                source.getAccountNumber(),
+                "Withdrawal",
+                amountCents,
+                date,
+                source.getBalance()
+            });
+        }
+        // Otherwise, generate a valid deposit
+        else {
+            if (!source.deposit(amountCents)) {
+                throw std::runtime_error("Deposit failed");
+            }
+
+            records.push_back({
+                static_cast<int>(records.size() + 1),
+                source.getAccountNumber(),
+                "Deposit",
+                amountCents,
+                date,
+                source.getBalance()
+            });
+        }
+    }
+
+    return records;
 }
