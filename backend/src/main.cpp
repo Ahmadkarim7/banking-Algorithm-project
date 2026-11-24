@@ -1,6 +1,7 @@
 #include <chrono>
 #include "CSVLoader.h"
 #include "DoublyLinkedList.h"
+#include "FraudDetector.h"
 #include <iostream>
 
 int main(int argc, char* argv[]) {
@@ -58,6 +59,55 @@ if (result != nullptr) {
 }
 
 std::cout << "Linear Search Time: " << elapsedTime << " ms\n";
+
+// Step 5: Scan the entire dataset for potential fraud
+std::cout << "\nStarting Fraud Scan...\n";
+
+auto fraudStart = std::chrono::steady_clock::now();
+
+FraudScanResult fraudResults = scanTransactions(transactions);
+
+auto fraudEnd = std::chrono::steady_clock::now();
+
+double fraudTime = std::chrono::duration<double, std::milli>( fraudEnd - fraudStart ).count();
+
+// Display fraud scan results
+std::cout << "Transactions Scanned: " << fraudResults.transactionsScanned << '\n';
+
+std::cout << "Suspicious Transactions: " << fraudResults.suspiciousCount << '\n';
+
+std::cout << "Dataset-Labeled Fraud Transactions: " << fraudResults.confirmedFraudCount << '\n';
+
+std::cout << "Fraud Scan Time: " << fraudTime << " ms\n";
+
+    // Display fraud detection accuracy counts
+    std::cout << "\nFraud Detection Accuracy:\n";
+
+    std::cout << "True Positives: " << fraudResults.truePositives << '\n';
+
+    std::cout << "False Positives: " << fraudResults.falsePositives << '\n';
+
+    std::cout << "True Negatives: " << fraudResults.trueNegatives << '\n';
+
+    std::cout << "False Negatives: " << fraudResults.falseNegatives << '\n';
+
+    // Precision: How many flagged transactions were actually fraud?
+    double precision = 0.0;
+
+    if (fraudResults.suspiciousCount > 0) {
+        precision = 100.0 * fraudResults.truePositives / fraudResults.suspiciousCount;
+    }
+
+    // Recall: How many actual fraud cases did we detect?
+    double recall = 0.0;
+
+    if (fraudResults.confirmedFraudCount > 0) {
+        recall = 100.0 * fraudResults.truePositives / fraudResults.confirmedFraudCount;
+    }
+
+    std::cout << "Precision: " << precision << "%\n";
+    std::cout << "Recall: " << recall << "%\n";
+
 
 return 0;
 }
