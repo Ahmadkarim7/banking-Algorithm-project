@@ -542,7 +542,7 @@ Status options: `Not started`, `In progress`, `Partial starter`, `Completed`, `B
 | 1 | Transaction model and banking rules | Partial starter | — | — | — | — |
 | 2 | Full HTML/CSS/JS dashboard | Partial starter | Erick | 2026-11-16 | — | — |
 | 3 | Complete doubly linked list | Partial starter | — | — | — | — |
-| 4 | Vector + four data sizes | Not started | — | — | — | — |
+| 4 | Vector + four data sizes | In progress | Erick | 2026-11-23 | — | — |
 | 5 | Linear/binary search + merge sort | Partial starter | — | — | — | — |
 | 6 | Chrono performance tests + results | Not started | — | — | — | — |
 | 7 | Browser ↔ C++ integration | Not started | — | — | — | — |
