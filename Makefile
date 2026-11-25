@@ -13,9 +13,11 @@ TESTS = bank_account_test \
         doubly_linked_list_test \
         data_test \
         vector_store_test \
-        banking_generator_test
+        banking_generator_test \
+        algorithms_test
 
-.PHONY: all run test test-transaction test-doubly tests clean
+.PHONY: all run test test-transaction test-doubly \
+        test-algorithms tests clean
 
 all: $(APP)
 
@@ -40,6 +42,9 @@ vector_store_test: backend/tests/vector_store_test.cpp $(CORE_SRC) $(HEADERS)
 banking_generator_test: backend/tests/banking_generator_test.cpp $(CORE_SRC) $(HEADERS)
 	$(CXX) $(CXXFLAGS) $< $(CORE_SRC) -o $@
 
+algorithms_test: backend/tests/algorithms_test.cpp $(CORE_SRC) $(HEADERS)
+	$(CXX) $(CXXFLAGS) $< $(CORE_SRC) -o $@
+
 run: $(APP)
 	./$(APP) $(DATA)
 
@@ -52,6 +57,9 @@ test-transaction: transaction_test
 test-doubly: doubly_linked_list_test
 	./doubly_linked_list_test
 
+test-algorithms: algorithms_test
+	./algorithms_test
+
 tests: $(TESTS)
 	./bank_account_test
 	./transaction_test
@@ -59,6 +67,7 @@ tests: $(TESTS)
 	./data_test
 	./vector_store_test
 	./banking_generator_test
+	./algorithms_test
 
 clean:
 	rm -f $(APP) $(TESTS)

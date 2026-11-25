@@ -3,7 +3,6 @@ build/
 cmake-build-*/
 CMakeFiles/
 CMakeCache.txt
-Makefile
 *.o
 *.obj
 *.exe
@@ -26,3 +25,4 @@ Makefile
 
 banking_dsa
 bank_account_test
+/algorithms_test
