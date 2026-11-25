@@ -26,3 +26,18 @@ CMakeCache.txt
 banking_dsa
 bank_account_test
 /algorithms_test
+
+# Compiled application
+/banking_dsa
+
+# Compiled test executables
+/bank_account_test
+/transaction_test
+/doubly_linked_list_test
+/data_test
+/vector_store_test
+/banking_generator_test
+/algorithms_test
+/benchmark_test
+
+!/results/benchmark_results.csv

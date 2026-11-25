@@ -69,5 +69,14 @@ tests: $(TESTS)
 	./banking_generator_test
 	./algorithms_test
 
+
+.PHONY: benchmark
+
+benchmark_test: backend/tests/benchmark_test.cpp $(CORE_SRC) $(HEADERS)
+	$(CXX) $(CXXFLAGS) -O2 $< $(CORE_SRC) -o $@
+
+benchmark: benchmark_test
+	mkdir -p results
+	./benchmark_test
 clean:
-	rm -f $(APP) $(TESTS)
+	rm -f $(APP) $(TESTS) benchmark_test
