@@ -34,6 +34,99 @@ int main()
         createTransaction(3, 200, "2026-11-02")
     };
 
+
+    // Quick Sort tests
+    vector<Transaction> quickData = {
+        createTransaction(5, 500, "2026-11-05"),
+        createTransaction(2, 300, "2026-11-03"),
+        createTransaction(4, 100, "2026-11-01"),
+        createTransaction(1, 400, "2026-11-04"),
+        createTransaction(3, 200, "2026-11-02")
+    };
+
+    vector<Transaction> quickEmpty;
+    Algorithms::quickSort(quickEmpty, SortField::ID);
+    assert(quickEmpty.empty());
+
+    vector<Transaction> quickSingle = {
+        createTransaction(1, 100, "2026-11-01")
+    };
+    Algorithms::quickSort(quickSingle, SortField::ID);
+    assert(quickSingle[0].transactionId == 1);
+
+    Algorithms::quickSort(quickData, SortField::ID);
+    for (size_t i = 1; i < quickData.size(); ++i) {
+        assert(quickData[i - 1].transactionId <
+               quickData[i].transactionId);
+    }
+    cout << "Quick Sort by ID passed\n";
+
+    Algorithms::quickSort(quickData, SortField::Amount);
+    for (size_t i = 1; i < quickData.size(); ++i) {
+        assert(quickData[i - 1].amount <= quickData[i].amount);
+    }
+    cout << "Quick Sort by amount passed\n";
+
+    Algorithms::quickSort(quickData, SortField::Date);
+    for (size_t i = 1; i < quickData.size(); ++i) {
+        assert(quickData[i - 1].transactionTimestamp <=
+               quickData[i].transactionTimestamp);
+    }
+    cout << "Quick Sort by date passed\n";
+
+
+    // Heap Sort tests
+    vector<Transaction> heapData = {
+        createTransaction(5, 500, "2026-11-05"),
+        createTransaction(2, 300, "2026-11-03"),
+        createTransaction(4, 100, "2026-11-01"),
+        createTransaction(1, 400, "2026-11-04"),
+        createTransaction(3, 200, "2026-11-02")
+    };
+
+    vector<Transaction> heapEmpty;
+    Algorithms::heapSort(heapEmpty, SortField::ID);
+    assert(heapEmpty.empty());
+
+    vector<Transaction> heapSingle = {
+        createTransaction(1, 100, "2026-11-01")
+    };
+    Algorithms::heapSort(heapSingle, SortField::ID);
+    assert(heapSingle[0].transactionId == 1);
+    cout << "Heap Sort empty and single tests passed\n";
+
+    Algorithms::heapSort(heapData, SortField::ID);
+    for (size_t i = 1; i < heapData.size(); ++i) {
+        assert(heapData[i - 1].transactionId <
+               heapData[i].transactionId);
+    }
+    cout << "Heap Sort by ID passed\n";
+
+    Algorithms::heapSort(heapData, SortField::Amount);
+    for (size_t i = 1; i < heapData.size(); ++i) {
+        assert(heapData[i - 1].amount <= heapData[i].amount);
+    }
+    cout << "Heap Sort by amount passed\n";
+
+    Algorithms::heapSort(heapData, SortField::Date);
+    for (size_t i = 1; i < heapData.size(); ++i) {
+        assert(heapData[i - 1].transactionTimestamp <=
+               heapData[i].transactionTimestamp);
+    }
+    cout << "Heap Sort by date passed\n";
+
+    vector<Transaction> heapDuplicates = {
+        createTransaction(3, 100, "2026-11-01"),
+        createTransaction(1, 100, "2026-11-01"),
+        createTransaction(2, 100, "2026-11-01")
+    };
+    Algorithms::heapSort(heapDuplicates, SortField::Amount);
+    for (size_t i = 0; i < heapDuplicates.size(); ++i) {
+        assert(heapDuplicates[i].transactionId ==
+               static_cast<int>(i + 1));
+    }
+    cout << "Heap Sort duplicate amounts passed\n";
+
     // Test 1: Empty vector
     vector<Transaction> empty;
 

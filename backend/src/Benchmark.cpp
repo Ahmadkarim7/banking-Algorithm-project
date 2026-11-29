@@ -169,6 +169,8 @@ void Benchmark::run()
 
         vector<double> listSortTimes;
         vector<double> vectorSortTimes;
+        vector<double> quickSortTimes;
+        vector<double> heapSortTimes;
 
         for (int trial = 1; trial <= trials; trial++)
         {
@@ -453,7 +455,7 @@ void Benchmark::run()
 
                 saveResult(
                     file, n, "linked_list",
-                    "sorting", "transaction_id",
+                    "sorting", "transaction_amount",
                     trial, elapsed,
                     "Linked list merge sort"
                 );
@@ -470,7 +472,7 @@ void Benchmark::run()
                 {
                     Algorithms::mergeSort(
                         records,
-                        Algorithms::SortField::ID
+                        Algorithms::SortField::Amount
                     );
                 });
 
@@ -478,8 +480,8 @@ void Benchmark::run()
                      i < records.size();
                      i++)
                 {
-                    if (records[i - 1].transactionId >
-                        records[i].transactionId)
+                    if (records[i - 1].amount >
+                        records[i].amount)
                     {
                         throw runtime_error(
                             "Vector sorting failed."
@@ -491,9 +493,81 @@ void Benchmark::run()
 
                 saveResult(
                     file, n, "vector",
-                    "sorting", "transaction_id",
+                    "sorting", "transaction_amount",
                     trial, elapsed,
                     "Vector merge sort"
+                );
+            }
+
+
+            // ===================================
+            // 9. VECTOR QUICK SORT
+            // ===================================
+            {
+                vector<Transaction> records = data;
+
+                double elapsed = measure([&]()
+                {
+                    Algorithms::quickSort(
+                        records,
+                        Algorithms::SortField::Amount
+                    );
+                });
+
+                // Verify ascending transaction amounts
+                for (size_t i = 1; i < records.size(); ++i)
+                {
+                    if (records[i - 1].amount > records[i].amount)
+                    {
+                        throw runtime_error(
+                            "Quick Sort verification failed."
+                        );
+                    }
+                }
+
+                quickSortTimes.push_back(elapsed);
+
+                saveResult(
+                    file, n, "vector",
+                    "quick_sort", "transaction_amount",
+                    trial, elapsed,
+                    "Quick Sort by amount"
+                );
+            }
+
+
+            // ===================================
+            // 10. VECTOR HEAP SORT
+            // ===================================
+            {
+                vector<Transaction> records = data;
+
+                double elapsed = measure([&]()
+                {
+                    Algorithms::heapSort(
+                        records,
+                        Algorithms::SortField::Amount
+                    );
+                });
+
+                // Verify ascending transaction amounts
+                for (size_t i = 1; i < records.size(); ++i)
+                {
+                    if (records[i - 1].amount > records[i].amount)
+                    {
+                        throw runtime_error(
+                            "Heap Sort verification failed."
+                        );
+                    }
+                }
+
+                heapSortTimes.push_back(elapsed);
+
+                saveResult(
+                    file, n, "vector",
+                    "heap_sort", "transaction_amount",
+                    trial, elapsed,
+                    "Heap Sort by amount"
                 );
             }
 
@@ -502,56 +576,73 @@ void Benchmark::run()
         }
 
         // Display average results
+
+        cout << "\nData category: Generated banking transactions\n";
+        cout << "Fields: transaction ID, customer ID, timestamp, amount, "
+             << "merchant category, fraud status, year, month\n";
+        cout << "Search field: Transaction ID\n";
+        cout << "Sorting field: Transaction amount\n";
+        cout << "Merchant category is stored but is not the search/sort key.\n";
         cout << "\nAverage execution times:\n\n";
 
         printAverage(
-            "Linked list insertion",
+            "Linked list insertion [O(1), transaction record]",
             listInsertTimes
         );
 
         printAverage(
-            "Vector insertion",
+            "Vector insertion [O(1) amortized, transaction record]",
             vectorInsertTimes
         );
 
         printAverage(
-            "Linked list linear search",
+            "Linked list linear search [O(n), transaction ID]",
             listSearchTimes
         );
 
         printAverage(
-            "Vector binary search",
+            "Vector binary search [O(log n), transaction ID]",
             vectorSearchTimes
         );
 
         printAverage(
-            "Linked list missing search",
+            "Linked list missing search [O(n), missing ID]",
             listMissingTimes
         );
 
         printAverage(
-            "Vector missing search",
+            "Vector missing search [O(log n), missing ID]",
             vectorMissingTimes
         );
 
         printAverage(
-            "Linked list deletion",
+            "Linked list deletion [O(n), transaction ID]",
             listDeleteTimes
         );
 
         printAverage(
-            "Vector deletion",
+            "Vector deletion [O(n), transaction ID]",
             vectorDeleteTimes
         );
 
         printAverage(
-            "Linked list merge sort",
+            "Linked list merge sort [O(n log n), amount]",
             listSortTimes
         );
 
         printAverage(
-            "Vector merge sort",
+            "Vector merge sort [O(n log n), amount]",
             vectorSortTimes
+        );
+
+        printAverage(
+            "Vector quick sort [average O(n log n), worst O(n^2), amount]",
+            quickSortTimes
+        );
+
+        printAverage(
+            "Vector heap sort [O(n log n), amount]",
+            heapSortTimes
         );
     }
 

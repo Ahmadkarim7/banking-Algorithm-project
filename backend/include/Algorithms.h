@@ -25,6 +25,19 @@ namespace Algorithms
         std::vector<Transaction>& transactions,
         SortField field = SortField::ID
     );
-}
 
+    // Quick Sort by transaction ID, amount, or date
+    // Average: O(n log n), worst case: O(n^2)
+    void quickSort(
+        std::vector<Transaction>& transactions,
+        SortField field = SortField::ID
+    );
+
+    // Heap Sort by transaction ID, amount, or date
+    // Worst case: O(n log n)
+    void heapSort(
+        std::vector<Transaction>& transactions,
+        SortField field = SortField::ID
+    );
+}
 #endif
