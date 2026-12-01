@@ -8,16 +8,9 @@ APP_SRC = $(wildcard backend/src/*.cpp)
 CORE_SRC = $(filter-out backend/src/main.cpp,$(APP_SRC))
 HEADERS = $(wildcard backend/include/*.h)
 
-TESTS = bank_account_test \
-        transaction_test \
-        doubly_linked_list_test \
-        data_test \
-        vector_store_test \
-        banking_generator_test \
-        algorithms_test
+TESTS = bank_account_test transaction_test doubly_linked_list_test data_test vector_store_test banking_generator_test algorithms_test
 
-.PHONY: all run test test-transaction test-doubly \
-        test-algorithms tests clean
+.PHONY: all run test test-transaction test-doubly test-data test-vector test-banking-generator test-algorithms tests benchmark help clean
 
 all: $(APP)
 
@@ -57,6 +50,15 @@ test-transaction: transaction_test
 test-doubly: doubly_linked_list_test
 	./doubly_linked_list_test
 
+test-data: data_test
+	./data_test
+
+test-vector: vector_store_test
+	./vector_store_test
+
+test-banking-generator: banking_generator_test
+	./banking_generator_test
+
 test-algorithms: algorithms_test
 	./algorithms_test
 
@@ -69,14 +71,22 @@ tests: $(TESTS)
 	./banking_generator_test
 	./algorithms_test
 
-
-.PHONY: benchmark
-
+# Runs five trials on 1K, 10K, 100K, and 1M generated records.
+# Prints operation complexities/data fields and writes results/benchmark_results.csv.
+# Does not change the existing microsecond (us) timing notation.
 benchmark_test: backend/tests/benchmark_test.cpp $(CORE_SRC) $(HEADERS)
 	$(CXX) $(CXXFLAGS) -O2 $< $(CORE_SRC) -o $@
 
 benchmark: benchmark_test
 	mkdir -p results
 	./benchmark_test
+
+help:
+	@echo "make tests              Run all seven automated test suites"
+	@echo "make test-algorithms    Test Merge/Quick/Heap Sort and Binary Search"
+	@echo "make benchmark          Run the full performance benchmark"
+	@echo "make run DATA=path.csv  Run the banking application with a CSV"
+	@echo "make clean              Remove compiled executables (keep CSV/results)"
+
 clean:
 	rm -f $(APP) $(TESTS) benchmark_test
