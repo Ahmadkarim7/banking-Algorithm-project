@@ -1,241 +1,241 @@
 dataset_size,structure,operation,case,trial,time_us,notes
 1000,linked_list,insertion,append,1,0.041000,Append using tail pointer
-1000,vector,insertion,append,1,0.042000,Append with reserved capacity
-1000,linked_list,search,existing_id,1,3.917000,Linear search for last record
-1000,linked_list,search,missing_id,1,2.166000,Unsuccessful linear search
+1000,vector,insertion,append,1,0.000000,Append with reserved capacity
+1000,linked_list,search,existing_id,1,2.125000,Linear search for last record
+1000,linked_list,search,missing_id,1,0.834000,Unsuccessful linear search
 1000,vector,search,existing_id,1,0.125000,Binary search on sorted vector
-1000,vector,search,missing_id,1,0.166000,Unsuccessful binary search
-1000,linked_list,deletion,middle_id,1,1.125000,Search and unlink by ID
-1000,vector,deletion,middle_id,1,1.542000,Linear search and erase
-1000,linked_list,sorting,transaction_amount,1,57.333000,Linked list merge sort
-1000,vector,sorting,transaction_amount,1,104.417000,Vector merge sort
-1000,vector,quick_sort,transaction_amount,1,104.375000,Quick Sort by amount
-1000,vector,heap_sort,transaction_amount,1,98.334000,Heap Sort by amount
-1000,linked_list,insertion,append,2,0.041000,Append using tail pointer
-1000,vector,insertion,append,2,0.000000,Append with reserved capacity
-1000,linked_list,search,existing_id,2,2.125000,Linear search for last record
-1000,linked_list,search,missing_id,2,1.417000,Unsuccessful linear search
+1000,vector,search,missing_id,1,0.084000,Unsuccessful binary search
+1000,linked_list,deletion,middle_id,1,0.542000,Search and unlink by ID
+1000,vector,deletion,middle_id,1,1.167000,Linear search and erase
+1000,linked_list,sorting,transaction_amount,1,50.083000,Linked list merge sort
+1000,vector,sorting,transaction_amount,1,93.750000,Vector merge sort
+1000,vector,quick_sort,transaction_amount,1,100.250000,Quick Sort by amount
+1000,vector,heap_sort,transaction_amount,1,90.750000,Heap Sort by amount
+1000,linked_list,insertion,append,2,0.042000,Append using tail pointer
+1000,vector,insertion,append,2,0.042000,Append with reserved capacity
+1000,linked_list,search,existing_id,2,0.709000,Linear search for last record
+1000,linked_list,search,missing_id,2,1.292000,Unsuccessful linear search
 1000,vector,search,existing_id,2,0.125000,Binary search on sorted vector
-1000,vector,search,missing_id,2,0.125000,Unsuccessful binary search
-1000,linked_list,deletion,middle_id,2,1.041000,Search and unlink by ID
-1000,vector,deletion,middle_id,2,1.417000,Linear search and erase
-1000,linked_list,sorting,transaction_amount,2,39.791000,Linked list merge sort
-1000,vector,sorting,transaction_amount,2,92.542000,Vector merge sort
-1000,vector,quick_sort,transaction_amount,2,95.792000,Quick Sort by amount
-1000,vector,heap_sort,transaction_amount,2,95.042000,Heap Sort by amount
+1000,vector,search,missing_id,2,0.083000,Unsuccessful binary search
+1000,linked_list,deletion,middle_id,2,0.417000,Search and unlink by ID
+1000,vector,deletion,middle_id,2,1.125000,Linear search and erase
+1000,linked_list,sorting,transaction_amount,2,30.625000,Linked list merge sort
+1000,vector,sorting,transaction_amount,2,84.500000,Vector merge sort
+1000,vector,quick_sort,transaction_amount,2,91.834000,Quick Sort by amount
+1000,vector,heap_sort,transaction_amount,2,88.125000,Heap Sort by amount
 1000,linked_list,insertion,append,3,0.042000,Append using tail pointer
 1000,vector,insertion,append,3,0.000000,Append with reserved capacity
-1000,linked_list,search,existing_id,3,2.250000,Linear search for last record
-1000,linked_list,search,missing_id,3,1.333000,Unsuccessful linear search
-1000,vector,search,existing_id,3,0.125000,Binary search on sorted vector
-1000,vector,search,missing_id,3,0.125000,Unsuccessful binary search
-1000,linked_list,deletion,middle_id,3,0.791000,Search and unlink by ID
-1000,vector,deletion,middle_id,3,1.417000,Linear search and erase
-1000,linked_list,sorting,transaction_amount,3,31.500000,Linked list merge sort
-1000,vector,sorting,transaction_amount,3,89.584000,Vector merge sort
-1000,vector,quick_sort,transaction_amount,3,88.792000,Quick Sort by amount
-1000,vector,heap_sort,transaction_amount,3,94.250000,Heap Sort by amount
-1000,linked_list,insertion,append,4,0.042000,Append using tail pointer
+1000,linked_list,search,existing_id,3,0.667000,Linear search for last record
+1000,linked_list,search,missing_id,3,1.000000,Unsuccessful linear search
+1000,vector,search,existing_id,3,0.084000,Binary search on sorted vector
+1000,vector,search,missing_id,3,0.083000,Unsuccessful binary search
+1000,linked_list,deletion,middle_id,3,0.417000,Search and unlink by ID
+1000,vector,deletion,middle_id,3,1.167000,Linear search and erase
+1000,linked_list,sorting,transaction_amount,3,23.583000,Linked list merge sort
+1000,vector,sorting,transaction_amount,3,108.666000,Vector merge sort
+1000,vector,quick_sort,transaction_amount,3,120.209000,Quick Sort by amount
+1000,vector,heap_sort,transaction_amount,3,112.875000,Heap Sort by amount
+1000,linked_list,insertion,append,4,0.000000,Append using tail pointer
 1000,vector,insertion,append,4,0.000000,Append with reserved capacity
-1000,linked_list,search,existing_id,4,2.167000,Linear search for last record
-1000,linked_list,search,missing_id,4,1.459000,Unsuccessful linear search
+1000,linked_list,search,existing_id,4,0.666000,Linear search for last record
+1000,linked_list,search,missing_id,4,0.958000,Unsuccessful linear search
 1000,vector,search,existing_id,4,0.125000,Binary search on sorted vector
-1000,vector,search,missing_id,4,0.125000,Unsuccessful binary search
-1000,linked_list,deletion,middle_id,4,1.084000,Search and unlink by ID
-1000,vector,deletion,middle_id,4,1.417000,Linear search and erase
-1000,linked_list,sorting,transaction_amount,4,28.250000,Linked list merge sort
-1000,vector,sorting,transaction_amount,4,88.167000,Vector merge sort
-1000,vector,quick_sort,transaction_amount,4,85.709000,Quick Sort by amount
-1000,vector,heap_sort,transaction_amount,4,93.666000,Heap Sort by amount
+1000,vector,search,missing_id,4,0.084000,Unsuccessful binary search
+1000,linked_list,deletion,middle_id,4,0.542000,Search and unlink by ID
+1000,vector,deletion,middle_id,4,1.083000,Linear search and erase
+1000,linked_list,sorting,transaction_amount,4,21.375000,Linked list merge sort
+1000,vector,sorting,transaction_amount,4,80.208000,Vector merge sort
+1000,vector,quick_sort,transaction_amount,4,85.916000,Quick Sort by amount
+1000,vector,heap_sort,transaction_amount,4,87.375000,Heap Sort by amount
 1000,linked_list,insertion,append,5,0.000000,Append using tail pointer
-1000,vector,insertion,append,5,0.000000,Append with reserved capacity
-1000,linked_list,search,existing_id,5,2.500000,Linear search for last record
-1000,linked_list,search,missing_id,5,1.459000,Unsuccessful linear search
-1000,vector,search,existing_id,5,0.125000,Binary search on sorted vector
-1000,vector,search,missing_id,5,0.125000,Unsuccessful binary search
-1000,linked_list,deletion,middle_id,5,1.250000,Search and unlink by ID
-1000,vector,deletion,middle_id,5,1.375000,Linear search and erase
-1000,linked_list,sorting,transaction_amount,5,26.750000,Linked list merge sort
-1000,vector,sorting,transaction_amount,5,87.791000,Vector merge sort
-1000,vector,quick_sort,transaction_amount,5,84.083000,Quick Sort by amount
-1000,vector,heap_sort,transaction_amount,5,93.209000,Heap Sort by amount
-10000,linked_list,insertion,append,1,0.042000,Append using tail pointer
-10000,vector,insertion,append,1,0.042000,Append with reserved capacity
-10000,linked_list,search,existing_id,1,22.375000,Linear search for last record
-10000,linked_list,search,missing_id,1,21.375000,Unsuccessful linear search
-10000,vector,search,existing_id,1,0.291000,Binary search on sorted vector
-10000,vector,search,missing_id,1,0.250000,Unsuccessful binary search
-10000,linked_list,deletion,middle_id,1,15.083000,Search and unlink by ID
-10000,vector,deletion,middle_id,1,15.542000,Linear search and erase
-10000,linked_list,sorting,transaction_amount,1,816.958000,Linked list merge sort
-10000,vector,sorting,transaction_amount,1,1605.791000,Vector merge sort
-10000,vector,quick_sort,transaction_amount,1,1390.625000,Quick Sort by amount
-10000,vector,heap_sort,transaction_amount,1,1518.000000,Heap Sort by amount
+1000,vector,insertion,append,5,0.042000,Append with reserved capacity
+1000,linked_list,search,existing_id,5,1.334000,Linear search for last record
+1000,linked_list,search,missing_id,5,1.125000,Unsuccessful linear search
+1000,vector,search,existing_id,5,0.084000,Binary search on sorted vector
+1000,vector,search,missing_id,5,0.042000,Unsuccessful binary search
+1000,linked_list,deletion,middle_id,5,0.834000,Search and unlink by ID
+1000,vector,deletion,middle_id,5,1.083000,Linear search and erase
+1000,linked_list,sorting,transaction_amount,5,19.708000,Linked list merge sort
+1000,vector,sorting,transaction_amount,5,79.708000,Vector merge sort
+1000,vector,quick_sort,transaction_amount,5,85.458000,Quick Sort by amount
+1000,vector,heap_sort,transaction_amount,5,86.833000,Heap Sort by amount
+10000,linked_list,insertion,append,1,0.000000,Append using tail pointer
+10000,vector,insertion,append,1,0.000000,Append with reserved capacity
+10000,linked_list,search,existing_id,1,11.125000,Linear search for last record
+10000,linked_list,search,missing_id,1,13.708000,Unsuccessful linear search
+10000,vector,search,existing_id,1,0.042000,Binary search on sorted vector
+10000,vector,search,missing_id,1,0.125000,Unsuccessful binary search
+10000,linked_list,deletion,middle_id,1,16.166000,Search and unlink by ID
+10000,vector,deletion,middle_id,1,13.041000,Linear search and erase
+10000,linked_list,sorting,transaction_amount,1,978.584000,Linked list merge sort
+10000,vector,sorting,transaction_amount,1,1228.750000,Vector merge sort
+10000,vector,quick_sort,transaction_amount,1,1543.792000,Quick Sort by amount
+10000,vector,heap_sort,transaction_amount,1,1457.750000,Heap Sort by amount
 10000,linked_list,insertion,append,2,0.042000,Append using tail pointer
-10000,vector,insertion,append,2,0.041000,Append with reserved capacity
-10000,linked_list,search,existing_id,2,22.125000,Linear search for last record
-10000,linked_list,search,missing_id,2,21.041000,Unsuccessful linear search
-10000,vector,search,existing_id,2,0.625000,Binary search on sorted vector
-10000,vector,search,missing_id,2,0.708000,Unsuccessful binary search
-10000,linked_list,deletion,middle_id,2,11.125000,Search and unlink by ID
-10000,vector,deletion,middle_id,2,15.709000,Linear search and erase
-10000,linked_list,sorting,transaction_amount,2,845.292000,Linked list merge sort
-10000,vector,sorting,transaction_amount,2,1427.292000,Vector merge sort
-10000,vector,quick_sort,transaction_amount,2,1577.000000,Quick Sort by amount
-10000,vector,heap_sort,transaction_amount,2,1421.625000,Heap Sort by amount
-10000,linked_list,insertion,append,3,0.042000,Append using tail pointer
-10000,vector,insertion,append,3,0.000000,Append with reserved capacity
-10000,linked_list,search,existing_id,3,26.500000,Linear search for last record
-10000,linked_list,search,missing_id,3,24.334000,Unsuccessful linear search
-10000,vector,search,existing_id,3,0.459000,Binary search on sorted vector
-10000,vector,search,missing_id,3,0.959000,Unsuccessful binary search
-10000,linked_list,deletion,middle_id,3,13.667000,Search and unlink by ID
-10000,vector,deletion,middle_id,3,15.375000,Linear search and erase
-10000,linked_list,sorting,transaction_amount,3,963.625000,Linked list merge sort
-10000,vector,sorting,transaction_amount,3,1288.791000,Vector merge sort
-10000,vector,quick_sort,transaction_amount,3,1406.500000,Quick Sort by amount
-10000,vector,heap_sort,transaction_amount,3,1558.958000,Heap Sort by amount
+10000,vector,insertion,append,2,0.083000,Append with reserved capacity
+10000,linked_list,search,existing_id,2,10.375000,Linear search for last record
+10000,linked_list,search,missing_id,2,14.000000,Unsuccessful linear search
+10000,vector,search,existing_id,2,0.750000,Binary search on sorted vector
+10000,vector,search,missing_id,2,1.250000,Unsuccessful binary search
+10000,linked_list,deletion,middle_id,2,6.542000,Search and unlink by ID
+10000,vector,deletion,middle_id,2,12.291000,Linear search and erase
+10000,linked_list,sorting,transaction_amount,2,739.417000,Linked list merge sort
+10000,vector,sorting,transaction_amount,2,1554.125000,Vector merge sort
+10000,vector,quick_sort,transaction_amount,2,1601.417000,Quick Sort by amount
+10000,vector,heap_sort,transaction_amount,2,1619.625000,Heap Sort by amount
+10000,linked_list,insertion,append,3,0.125000,Append using tail pointer
+10000,vector,insertion,append,3,0.083000,Append with reserved capacity
+10000,linked_list,search,existing_id,3,12.333000,Linear search for last record
+10000,linked_list,search,missing_id,3,18.125000,Unsuccessful linear search
+10000,vector,search,existing_id,3,0.458000,Binary search on sorted vector
+10000,vector,search,missing_id,3,0.875000,Unsuccessful binary search
+10000,linked_list,deletion,middle_id,3,6.500000,Search and unlink by ID
+10000,vector,deletion,middle_id,3,14.625000,Linear search and erase
+10000,linked_list,sorting,transaction_amount,3,863.625000,Linked list merge sort
+10000,vector,sorting,transaction_amount,3,1382.833000,Vector merge sort
+10000,vector,quick_sort,transaction_amount,3,1587.625000,Quick Sort by amount
+10000,vector,heap_sort,transaction_amount,3,1489.000000,Heap Sort by amount
 10000,linked_list,insertion,append,4,0.042000,Append using tail pointer
-10000,vector,insertion,append,4,0.042000,Append with reserved capacity
-10000,linked_list,search,existing_id,4,35.875000,Linear search for last record
-10000,linked_list,search,missing_id,4,28.417000,Unsuccessful linear search
-10000,vector,search,existing_id,4,0.375000,Binary search on sorted vector
-10000,vector,search,missing_id,4,0.625000,Unsuccessful binary search
-10000,linked_list,deletion,middle_id,4,16.375000,Search and unlink by ID
-10000,vector,deletion,middle_id,4,16.167000,Linear search and erase
-10000,linked_list,sorting,transaction_amount,4,979.834000,Linked list merge sort
-10000,vector,sorting,transaction_amount,4,1313.667000,Vector merge sort
-10000,vector,quick_sort,transaction_amount,4,1385.916000,Quick Sort by amount
-10000,vector,heap_sort,transaction_amount,4,1541.000000,Heap Sort by amount
+10000,vector,insertion,append,4,0.000000,Append with reserved capacity
+10000,linked_list,search,existing_id,4,12.083000,Linear search for last record
+10000,linked_list,search,missing_id,4,10.625000,Unsuccessful linear search
+10000,vector,search,existing_id,4,4.000000,Binary search on sorted vector
+10000,vector,search,missing_id,4,3.292000,Unsuccessful binary search
+10000,linked_list,deletion,middle_id,4,5.875000,Search and unlink by ID
+10000,vector,deletion,middle_id,4,13.917000,Linear search and erase
+10000,linked_list,sorting,transaction_amount,4,799.792000,Linked list merge sort
+10000,vector,sorting,transaction_amount,4,1255.458000,Vector merge sort
+10000,vector,quick_sort,transaction_amount,4,1402.541000,Quick Sort by amount
+10000,vector,heap_sort,transaction_amount,4,1436.167000,Heap Sort by amount
 10000,linked_list,insertion,append,5,0.042000,Append using tail pointer
-10000,vector,insertion,append,5,0.000000,Append with reserved capacity
-10000,linked_list,search,existing_id,5,22.375000,Linear search for last record
-10000,linked_list,search,missing_id,5,22.542000,Unsuccessful linear search
-10000,vector,search,existing_id,5,0.333000,Binary search on sorted vector
-10000,vector,search,missing_id,5,0.167000,Unsuccessful binary search
-10000,linked_list,deletion,middle_id,5,10.917000,Search and unlink by ID
-10000,vector,deletion,middle_id,5,16.291000,Linear search and erase
-10000,linked_list,sorting,transaction_amount,5,873.958000,Linked list merge sort
-10000,vector,sorting,transaction_amount,5,1413.708000,Vector merge sort
-10000,vector,quick_sort,transaction_amount,5,1478.792000,Quick Sort by amount
-10000,vector,heap_sort,transaction_amount,5,1516.375000,Heap Sort by amount
-100000,linked_list,insertion,append,1,0.042000,Append using tail pointer
-100000,vector,insertion,append,1,0.250000,Append with reserved capacity
-100000,linked_list,search,existing_id,1,278.750000,Linear search for last record
-100000,linked_list,search,missing_id,1,231.125000,Unsuccessful linear search
-100000,vector,search,existing_id,1,2.458000,Binary search on sorted vector
-100000,vector,search,missing_id,1,2.375000,Unsuccessful binary search
-100000,linked_list,deletion,middle_id,1,145.208000,Search and unlink by ID
-100000,vector,deletion,middle_id,1,207.500000,Linear search and erase
-100000,linked_list,sorting,transaction_amount,1,11989.250000,Linked list merge sort
-100000,vector,sorting,transaction_amount,1,17112.166000,Vector merge sort
-100000,vector,quick_sort,transaction_amount,1,18106.334000,Quick Sort by amount
-100000,vector,heap_sort,transaction_amount,1,20821.000000,Heap Sort by amount
-100000,linked_list,insertion,append,2,0.250000,Append using tail pointer
-100000,vector,insertion,append,2,0.125000,Append with reserved capacity
-100000,linked_list,search,existing_id,2,526.250000,Linear search for last record
-100000,linked_list,search,missing_id,2,504.041000,Unsuccessful linear search
-100000,vector,search,existing_id,2,2.292000,Binary search on sorted vector
-100000,vector,search,missing_id,2,2.000000,Unsuccessful binary search
-100000,linked_list,deletion,middle_id,2,264.833000,Search and unlink by ID
-100000,vector,deletion,middle_id,2,185.791000,Linear search and erase
-100000,linked_list,sorting,transaction_amount,2,14241.791000,Linked list merge sort
-100000,vector,sorting,transaction_amount,2,15855.917000,Vector merge sort
-100000,vector,quick_sort,transaction_amount,2,17919.625000,Quick Sort by amount
-100000,vector,heap_sort,transaction_amount,2,18132.583000,Heap Sort by amount
-100000,linked_list,insertion,append,3,0.125000,Append using tail pointer
-100000,vector,insertion,append,3,0.417000,Append with reserved capacity
-100000,linked_list,search,existing_id,3,461.167000,Linear search for last record
-100000,linked_list,search,missing_id,3,348.792000,Unsuccessful linear search
-100000,vector,search,existing_id,3,1.833000,Binary search on sorted vector
-100000,vector,search,missing_id,3,1.708000,Unsuccessful binary search
-100000,linked_list,deletion,middle_id,3,275.750000,Search and unlink by ID
-100000,vector,deletion,middle_id,3,169.709000,Linear search and erase
-100000,linked_list,sorting,transaction_amount,3,11856.292000,Linked list merge sort
-100000,vector,sorting,transaction_amount,3,15744.541000,Vector merge sort
-100000,vector,quick_sort,transaction_amount,3,17167.500000,Quick Sort by amount
-100000,vector,heap_sort,transaction_amount,3,18487.375000,Heap Sort by amount
-100000,linked_list,insertion,append,4,0.125000,Append using tail pointer
-100000,vector,insertion,append,4,0.041000,Append with reserved capacity
-100000,linked_list,search,existing_id,4,424.459000,Linear search for last record
-100000,linked_list,search,missing_id,4,306.917000,Unsuccessful linear search
-100000,vector,search,existing_id,4,1.917000,Binary search on sorted vector
-100000,vector,search,missing_id,4,1.875000,Unsuccessful binary search
-100000,linked_list,deletion,middle_id,4,256.875000,Search and unlink by ID
-100000,vector,deletion,middle_id,4,186.334000,Linear search and erase
-100000,linked_list,sorting,transaction_amount,4,11659.042000,Linked list merge sort
-100000,vector,sorting,transaction_amount,4,16694.500000,Vector merge sort
-100000,vector,quick_sort,transaction_amount,4,17344.958000,Quick Sort by amount
-100000,vector,heap_sort,transaction_amount,4,18648.584000,Heap Sort by amount
+10000,vector,insertion,append,5,0.083000,Append with reserved capacity
+10000,linked_list,search,existing_id,5,15.250000,Linear search for last record
+10000,linked_list,search,missing_id,5,12.292000,Unsuccessful linear search
+10000,vector,search,existing_id,5,0.292000,Binary search on sorted vector
+10000,vector,search,missing_id,5,0.500000,Unsuccessful binary search
+10000,linked_list,deletion,middle_id,5,8.334000,Search and unlink by ID
+10000,vector,deletion,middle_id,5,13.500000,Linear search and erase
+10000,linked_list,sorting,transaction_amount,5,760.083000,Linked list merge sort
+10000,vector,sorting,transaction_amount,5,1239.375000,Vector merge sort
+10000,vector,quick_sort,transaction_amount,5,1354.125000,Quick Sort by amount
+10000,vector,heap_sort,transaction_amount,5,1368.500000,Heap Sort by amount
+100000,linked_list,insertion,append,1,0.000000,Append using tail pointer
+100000,vector,insertion,append,1,0.166000,Append with reserved capacity
+100000,linked_list,search,existing_id,1,173.917000,Linear search for last record
+100000,linked_list,search,missing_id,1,143.708000,Unsuccessful linear search
+100000,vector,search,existing_id,1,1.541000,Binary search on sorted vector
+100000,vector,search,missing_id,1,1.292000,Unsuccessful binary search
+100000,linked_list,deletion,middle_id,1,124.250000,Search and unlink by ID
+100000,vector,deletion,middle_id,1,162.584000,Linear search and erase
+100000,linked_list,sorting,transaction_amount,1,9876.291000,Linked list merge sort
+100000,vector,sorting,transaction_amount,1,13996.459000,Vector merge sort
+100000,vector,quick_sort,transaction_amount,1,16012.791000,Quick Sort by amount
+100000,vector,heap_sort,transaction_amount,1,17352.583000,Heap Sort by amount
+100000,linked_list,insertion,append,2,0.041000,Append using tail pointer
+100000,vector,insertion,append,2,0.000000,Append with reserved capacity
+100000,linked_list,search,existing_id,2,257.000000,Linear search for last record
+100000,linked_list,search,missing_id,2,143.833000,Unsuccessful linear search
+100000,vector,search,existing_id,2,2.000000,Binary search on sorted vector
+100000,vector,search,missing_id,2,1.834000,Unsuccessful binary search
+100000,linked_list,deletion,middle_id,2,138.292000,Search and unlink by ID
+100000,vector,deletion,middle_id,2,174.167000,Linear search and erase
+100000,linked_list,sorting,transaction_amount,2,10120.458000,Linked list merge sort
+100000,vector,sorting,transaction_amount,2,14134.208000,Vector merge sort
+100000,vector,quick_sort,transaction_amount,2,16450.584000,Quick Sort by amount
+100000,vector,heap_sort,transaction_amount,2,17590.208000,Heap Sort by amount
+100000,linked_list,insertion,append,3,0.042000,Append using tail pointer
+100000,vector,insertion,append,3,0.083000,Append with reserved capacity
+100000,linked_list,search,existing_id,3,210.375000,Linear search for last record
+100000,linked_list,search,missing_id,3,170.458000,Unsuccessful linear search
+100000,vector,search,existing_id,3,1.583000,Binary search on sorted vector
+100000,vector,search,missing_id,3,1.625000,Unsuccessful binary search
+100000,linked_list,deletion,middle_id,3,99.292000,Search and unlink by ID
+100000,vector,deletion,middle_id,3,137.125000,Linear search and erase
+100000,linked_list,sorting,transaction_amount,3,10149.958000,Linked list merge sort
+100000,vector,sorting,transaction_amount,3,14067.625000,Vector merge sort
+100000,vector,quick_sort,transaction_amount,3,16155.583000,Quick Sort by amount
+100000,vector,heap_sort,transaction_amount,3,17408.833000,Heap Sort by amount
+100000,linked_list,insertion,append,4,0.042000,Append using tail pointer
+100000,vector,insertion,append,4,0.125000,Append with reserved capacity
+100000,linked_list,search,existing_id,4,207.084000,Linear search for last record
+100000,linked_list,search,missing_id,4,175.875000,Unsuccessful linear search
+100000,vector,search,existing_id,4,1.958000,Binary search on sorted vector
+100000,vector,search,missing_id,4,1.584000,Unsuccessful binary search
+100000,linked_list,deletion,middle_id,4,112.542000,Search and unlink by ID
+100000,vector,deletion,middle_id,4,139.250000,Linear search and erase
+100000,linked_list,sorting,transaction_amount,4,9524.083000,Linked list merge sort
+100000,vector,sorting,transaction_amount,4,14145.500000,Vector merge sort
+100000,vector,quick_sort,transaction_amount,4,16296.500000,Quick Sort by amount
+100000,vector,heap_sort,transaction_amount,4,17472.041000,Heap Sort by amount
 100000,linked_list,insertion,append,5,0.000000,Append using tail pointer
-100000,vector,insertion,append,5,0.084000,Append with reserved capacity
-100000,linked_list,search,existing_id,5,544.541000,Linear search for last record
-100000,linked_list,search,missing_id,5,404.958000,Unsuccessful linear search
+100000,vector,insertion,append,5,0.000000,Append with reserved capacity
+100000,linked_list,search,existing_id,5,202.000000,Linear search for last record
+100000,linked_list,search,missing_id,5,170.917000,Unsuccessful linear search
 100000,vector,search,existing_id,5,1.917000,Binary search on sorted vector
-100000,vector,search,missing_id,5,1.667000,Unsuccessful binary search
-100000,linked_list,deletion,middle_id,5,219.916000,Search and unlink by ID
-100000,vector,deletion,middle_id,5,234.250000,Linear search and erase
-100000,linked_list,sorting,transaction_amount,5,11576.083000,Linked list merge sort
-100000,vector,sorting,transaction_amount,5,15747.250000,Vector merge sort
-100000,vector,quick_sort,transaction_amount,5,17180.666000,Quick Sort by amount
-100000,vector,heap_sort,transaction_amount,5,18654.000000,Heap Sort by amount
-1000000,linked_list,insertion,append,1,0.041000,Append using tail pointer
-1000000,vector,insertion,append,1,0.042000,Append with reserved capacity
-1000000,linked_list,search,existing_id,1,2023.333000,Linear search for last record
-1000000,linked_list,search,missing_id,1,1984.167000,Unsuccessful linear search
-1000000,vector,search,existing_id,1,12.084000,Binary search on sorted vector
-1000000,vector,search,missing_id,1,11.625000,Unsuccessful binary search
-1000000,linked_list,deletion,middle_id,1,1238.334000,Search and unlink by ID
-1000000,vector,deletion,middle_id,1,5381.750000,Linear search and erase
-1000000,linked_list,sorting,transaction_amount,1,360827.792000,Linked list merge sort
-1000000,vector,sorting,transaction_amount,1,205476.167000,Vector merge sort
-1000000,vector,quick_sort,transaction_amount,1,220855.041000,Quick Sort by amount
-1000000,vector,heap_sort,transaction_amount,1,435333.625000,Heap Sort by amount
-1000000,linked_list,insertion,append,2,0.041000,Append using tail pointer
-1000000,vector,insertion,append,2,0.333000,Append with reserved capacity
-1000000,linked_list,search,existing_id,2,4926.750000,Linear search for last record
-1000000,linked_list,search,missing_id,2,4788.250000,Unsuccessful linear search
-1000000,vector,search,existing_id,2,2.917000,Binary search on sorted vector
-1000000,vector,search,missing_id,2,2.417000,Unsuccessful binary search
-1000000,linked_list,deletion,middle_id,2,2730.625000,Search and unlink by ID
-1000000,vector,deletion,middle_id,2,1891.125000,Linear search and erase
-1000000,linked_list,sorting,transaction_amount,2,360781.667000,Linked list merge sort
-1000000,vector,sorting,transaction_amount,2,222356.083000,Vector merge sort
-1000000,vector,quick_sort,transaction_amount,2,221591.125000,Quick Sort by amount
-1000000,vector,heap_sort,transaction_amount,2,455364.666000,Heap Sort by amount
-1000000,linked_list,insertion,append,3,0.042000,Append using tail pointer
-1000000,vector,insertion,append,3,0.167000,Append with reserved capacity
-1000000,linked_list,search,existing_id,3,5828.125000,Linear search for last record
-1000000,linked_list,search,missing_id,3,5829.542000,Unsuccessful linear search
-1000000,vector,search,existing_id,3,2.708000,Binary search on sorted vector
-1000000,vector,search,missing_id,3,2.708000,Unsuccessful binary search
-1000000,linked_list,deletion,middle_id,3,2813.625000,Search and unlink by ID
-1000000,vector,deletion,middle_id,3,1896.167000,Linear search and erase
-1000000,linked_list,sorting,transaction_amount,3,376061.250000,Linked list merge sort
-1000000,vector,sorting,transaction_amount,3,226772.000000,Vector merge sort
-1000000,vector,quick_sort,transaction_amount,3,222895.709000,Quick Sort by amount
-1000000,vector,heap_sort,transaction_amount,3,480248.959000,Heap Sort by amount
-1000000,linked_list,insertion,append,4,0.084000,Append using tail pointer
-1000000,vector,insertion,append,4,0.000000,Append with reserved capacity
-1000000,linked_list,search,existing_id,4,5521.292000,Linear search for last record
-1000000,linked_list,search,missing_id,4,5271.042000,Unsuccessful linear search
-1000000,vector,search,existing_id,4,2.959000,Binary search on sorted vector
-1000000,vector,search,missing_id,4,2.666000,Unsuccessful binary search
-1000000,linked_list,deletion,middle_id,4,3034.375000,Search and unlink by ID
-1000000,vector,deletion,middle_id,4,1985.333000,Linear search and erase
-1000000,linked_list,sorting,transaction_amount,4,374247.083000,Linked list merge sort
-1000000,vector,sorting,transaction_amount,4,197972.709000,Vector merge sort
-1000000,vector,quick_sort,transaction_amount,4,222289.625000,Quick Sort by amount
-1000000,vector,heap_sort,transaction_amount,4,468232.416000,Heap Sort by amount
-1000000,linked_list,insertion,append,5,0.084000,Append using tail pointer
-1000000,vector,insertion,append,5,0.083000,Append with reserved capacity
-1000000,linked_list,search,existing_id,5,5052.375000,Linear search for last record
-1000000,linked_list,search,missing_id,5,4839.000000,Unsuccessful linear search
-1000000,vector,search,existing_id,5,2.750000,Binary search on sorted vector
-1000000,vector,search,missing_id,5,2.833000,Unsuccessful binary search
-1000000,linked_list,deletion,middle_id,5,2828.417000,Search and unlink by ID
-1000000,vector,deletion,middle_id,5,1880.458000,Linear search and erase
-1000000,linked_list,sorting,transaction_amount,5,369399.250000,Linked list merge sort
-1000000,vector,sorting,transaction_amount,5,200045.416000,Vector merge sort
-1000000,vector,quick_sort,transaction_amount,5,220414.042000,Quick Sort by amount
-1000000,vector,heap_sort,transaction_amount,5,421591.917000,Heap Sort by amount
+100000,vector,search,missing_id,5,1.708000,Unsuccessful binary search
+100000,linked_list,deletion,middle_id,5,84.084000,Search and unlink by ID
+100000,vector,deletion,middle_id,5,137.792000,Linear search and erase
+100000,linked_list,sorting,transaction_amount,5,9846.833000,Linked list merge sort
+100000,vector,sorting,transaction_amount,5,14021.959000,Vector merge sort
+100000,vector,quick_sort,transaction_amount,5,15997.875000,Quick Sort by amount
+100000,vector,heap_sort,transaction_amount,5,17072.542000,Heap Sort by amount
+1000000,linked_list,insertion,append,1,0.000000,Append using tail pointer
+1000000,vector,insertion,append,1,0.041000,Append with reserved capacity
+1000000,linked_list,search,existing_id,1,2923.500000,Linear search for last record
+1000000,linked_list,search,missing_id,1,1536.208000,Unsuccessful linear search
+1000000,vector,search,existing_id,1,0.000000,Binary search on sorted vector
+1000000,vector,search,missing_id,1,2.417000,Unsuccessful binary search
+1000000,linked_list,deletion,middle_id,1,1781.792000,Search and unlink by ID
+1000000,vector,deletion,middle_id,1,1749.875000,Linear search and erase
+1000000,linked_list,sorting,transaction_amount,1,318272.042000,Linked list merge sort
+1000000,vector,sorting,transaction_amount,1,179234.625000,Vector merge sort
+1000000,vector,quick_sort,transaction_amount,1,204882.625000,Quick Sort by amount
+1000000,vector,heap_sort,transaction_amount,1,414139.750000,Heap Sort by amount
+1000000,linked_list,insertion,append,2,0.042000,Append using tail pointer
+1000000,vector,insertion,append,2,0.042000,Append with reserved capacity
+1000000,linked_list,search,existing_id,2,3020.459000,Linear search for last record
+1000000,linked_list,search,missing_id,2,1537.583000,Unsuccessful linear search
+1000000,vector,search,existing_id,2,2.708000,Binary search on sorted vector
+1000000,vector,search,missing_id,2,2.541000,Unsuccessful binary search
+1000000,linked_list,deletion,middle_id,2,1074.917000,Search and unlink by ID
+1000000,vector,deletion,middle_id,2,1649.334000,Linear search and erase
+1000000,linked_list,sorting,transaction_amount,2,316544.875000,Linked list merge sort
+1000000,vector,sorting,transaction_amount,2,175179.208000,Vector merge sort
+1000000,vector,quick_sort,transaction_amount,2,204331.083000,Quick Sort by amount
+1000000,vector,heap_sort,transaction_amount,2,434746.542000,Heap Sort by amount
+1000000,linked_list,insertion,append,3,0.041000,Append using tail pointer
+1000000,vector,insertion,append,3,0.125000,Append with reserved capacity
+1000000,linked_list,search,existing_id,3,7700.625000,Linear search for last record
+1000000,linked_list,search,missing_id,3,1769.083000,Unsuccessful linear search
+1000000,vector,search,existing_id,3,0.042000,Binary search on sorted vector
+1000000,vector,search,missing_id,3,2.291000,Unsuccessful binary search
+1000000,linked_list,deletion,middle_id,3,1470.750000,Search and unlink by ID
+1000000,vector,deletion,middle_id,3,2172.000000,Linear search and erase
+1000000,linked_list,sorting,transaction_amount,3,309897.958000,Linked list merge sort
+1000000,vector,sorting,transaction_amount,3,180779.000000,Vector merge sort
+1000000,vector,quick_sort,transaction_amount,3,208217.625000,Quick Sort by amount
+1000000,vector,heap_sort,transaction_amount,3,371938.541000,Heap Sort by amount
+1000000,linked_list,insertion,append,4,0.042000,Append using tail pointer
+1000000,vector,insertion,append,4,0.125000,Append with reserved capacity
+1000000,linked_list,search,existing_id,4,1710.208000,Linear search for last record
+1000000,linked_list,search,missing_id,4,1458.083000,Unsuccessful linear search
+1000000,vector,search,existing_id,4,2.375000,Binary search on sorted vector
+1000000,vector,search,missing_id,4,2.583000,Unsuccessful binary search
+1000000,linked_list,deletion,middle_id,4,928.542000,Search and unlink by ID
+1000000,vector,deletion,middle_id,4,1619.875000,Linear search and erase
+1000000,linked_list,sorting,transaction_amount,4,309127.917000,Linked list merge sort
+1000000,vector,sorting,transaction_amount,4,177196.500000,Vector merge sort
+1000000,vector,quick_sort,transaction_amount,4,209603.334000,Quick Sort by amount
+1000000,vector,heap_sort,transaction_amount,4,389723.541000,Heap Sort by amount
+1000000,linked_list,insertion,append,5,0.042000,Append using tail pointer
+1000000,vector,insertion,append,5,0.167000,Append with reserved capacity
+1000000,linked_list,search,existing_id,5,5660.250000,Linear search for last record
+1000000,linked_list,search,missing_id,5,2794.875000,Unsuccessful linear search
+1000000,vector,search,existing_id,5,0.000000,Binary search on sorted vector
+1000000,vector,search,missing_id,5,2.167000,Unsuccessful binary search
+1000000,linked_list,deletion,middle_id,5,1465.167000,Search and unlink by ID
+1000000,vector,deletion,middle_id,5,1628.083000,Linear search and erase
+1000000,linked_list,sorting,transaction_amount,5,303200.000000,Linked list merge sort
+1000000,vector,sorting,transaction_amount,5,180284.875000,Vector merge sort
+1000000,vector,quick_sort,transaction_amount,5,208268.375000,Quick Sort by amount
+1000000,vector,heap_sort,transaction_amount,5,379539.208000,Heap Sort by amount
