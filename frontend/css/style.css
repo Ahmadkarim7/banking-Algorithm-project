@@ -294,3 +294,134 @@ li:last-child { border-bottom: none; }
         font-size: 12px;
     }
 }
+
+/* ---------- Backend connection ---------- */
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.status-pill {
+    font-size: .8rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .12);
+    color: #e6edf8;
+}
+
+.status-pill::before {
+    content: "●";
+    margin-right: 6px;
+    color: #cbd7ea;
+}
+
+.status-pill[data-state="success"]::before { color: #4ade80; }
+.status-pill[data-state="error"]::before { color: #f87171; }
+
+.banner {
+    background: #fff7e6;
+    border: 1px solid #f3c969;
+    color: #6b4a00;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.banner code {
+    background: #fdecc4;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+/* ---------- Customer access ---------- */
+#customer-access label {
+    display: block;
+    font-weight: 600;
+    margin: 15px 0 6px;
+}
+
+#customer-access input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#customer-access input:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+#accessCustomerBtn {
+    margin-top: 16px;
+    padding: 12px 20px;
+    background-color: #1e3a5f;
+    color: white;
+    font-size: 15px;
+}
+
+#accessCustomerBtn:hover { background-color: #285580; }
+
+#accessCustomerBtn:disabled,
+#run-search-btn:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Same message styles as the banking actions */
+#customer-feedback {
+    margin-top: 15px;
+    font-weight: 500;
+    min-height: 20px;
+}
+
+#customer-feedback[data-state="success"],
+#customer-feedback[data-state="error"],
+#customer-feedback[data-state="loading"] {
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 4px solid;
+}
+
+#customer-feedback[data-state="success"] {
+    background-color: #e8f7ed;
+    color: #176338;
+    border-color: #23834c;
+}
+
+#customer-feedback[data-state="error"] {
+    background-color: #fff0f0;
+    color: #922525;
+    border-color: #c0392b;
+}
+
+#customer-feedback[data-state="loading"] {
+    background-color: #eaf2ff;
+    color: #234c82;
+    border-color: #326bb5;
+}
+
+/* ---------- Transaction lists ---------- */
+strong.positive { color: #176338; }
+strong.negative { color: #922525; }
+
+li.empty {
+    color: #647084;
+    justify-content: flex-start;
+}
+
+.fraud-flag {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 600;
+    color: #922525;
+    background: #fff0f0;
+    border: 1px solid #f3b4b4;
+    border-radius: 999px;
+    padding: 1px 8px;
+}

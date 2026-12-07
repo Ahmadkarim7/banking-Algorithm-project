@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Banking Dashboard — Demo</title>
+  <title>Banking Dashboard</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
   <script src="js/app.js" defer></script>
   <script src="js/tabs.js" defer></script>
   <script src="js/search-lab.js" defer></script>
@@ -13,7 +14,13 @@
   <script src="js/complexity.js" defer></script>
 </head>
 <body>
-  <header class="topbar"><strong>Banking Dashboard</strong><span class="tag">Class project · Simulated data</span></header>
+  <header class="topbar">
+    <strong>Banking Dashboard</strong>
+    <span class="topbar-right">
+      <span id="connection-status" class="status-pill" role="status">Connecting...</span>
+      <span class="tag">Class project · Simulated data</span>
+    </span>
+  </header>
   <nav class="dashboard-tabs" aria-label="Dashboard navigation">
     <button type="button" class="tab-button active"
             data-tab="banking-panel">Banking</button>
@@ -26,12 +33,19 @@
   </nav>
 
   <main>
+    <div id="offline-banner" class="banner" role="alert" hidden>
+      <strong>The C++ backend is not connected.</strong>
+      From the project folder run <code>make serve</code>, then open
+      <a href="http://localhost:8080">http://localhost:8080</a>.
+    </div>
+
     <section id="banking-panel" class="tab-panel">
 
     <section class="card" id="customer-access">
       <h2>Customer Account Access</h2>
       <p class="muted">
-        Enter a customer ID to access simulated banking accounts.
+        Enter a customer ID from the dataset (1 to 59,999) to open their
+        checking and savings accounts.
       </p>
 
       <label for="customerId">Customer ID</label>
@@ -80,15 +94,15 @@
     </section>
 
     <div id="customer-account-content" hidden>
-<h1>Account overview</h1>
-<p class="muted">Interactive banking simulation for a class project.
-All accounts and transactions use sample data, not real money.
+<h1 id="customer-heading">Account overview</h1>
+<p class="muted">Balances and history are managed and saved by the C++ backend.
+All accounts are simulated for a class project, not real money.
 </p>
 
 <section class="cards" aria-label="Account summary">
-  <article class="card"><h2>Checking</h2><p class="balance" id="checking">$2,450.00</p><small>Demo account · 0001</small></article>
+  <article class="card"><h2>Checking</h2><p class="balance" id="checking">—</p><small id="checking-number"></small></article>
 
-  <article class="card"><h2>Savings</h2><p class="balance" id="savings">$8,000.00</p><small>Demo account · 0002</small></article>
+  <article class="card"><h2>Savings</h2><p class="balance" id="savings">—</p><small id="savings-number"></small></article>
     </section>
     <section class="card actions">
     <h2>Banking Actions</h2>
@@ -141,7 +155,15 @@ All accounts and transactions use sample data, not real money.
     </button>
 
     <ul id="transactions"
-        aria-label="Sample transaction history">
+        aria-label="Banking activity history">
+    </ul>
+</section>
+
+<section class="card">
+    <h2>Card transactions from the dataset</h2>
+    <p class="muted" id="dataset-transactions-summary"></p>
+    <ul id="dataset-transactions"
+        aria-label="Card transactions from the dataset">
     </ul>
 </section>
 
@@ -181,7 +203,7 @@ All accounts and transactions use sample data, not real money.
 
         <p id="search-feedback" class="muted"
            role="status" aria-live="polite">
-          Search functionality is not connected yet.
+          Enter a value and click Run Algorithms.
         </p>
       </section>
 
@@ -213,15 +235,13 @@ All accounts and transactions use sample data, not real money.
             <h3>Sorted Vector Search</h3>
             <p class="balance" id="search-vector-us">— µs</p>
             <p id="search-vector-complexity">
-              Exact-ID Search: O(log n)
+              Binary search range count: O(log n)
             </p>
           </article>
         </div>
 
-        <p class="muted">
-          Actual C++ execution times will appear after backend integration.
-          Sorting preparation will be reported separately.
-        </p>
+        <p class="muted" id="search-runs"></p>
+        <p class="muted" id="search-preparation"></p>
       </section>
 
       <section class="card">

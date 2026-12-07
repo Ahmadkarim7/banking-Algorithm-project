@@ -1,71 +1,9 @@
-const accounts = {
-    checking: {
-        accountNumber: "0001",
-        balanceCents: 245000
-    },
+// Banking tab: customer access, balances, deposits, withdrawals,
+// transfers and history. All data comes from the C++ server (see api.js).
 
-    savings: {
-        accountNumber: "0002",
-        balanceCents: 800000
-    }
-};
+// ---------- shared formatting helpers (also used by search-lab.js) ----------
 
-
-function renderAccounts() {
-    // Find the balance elements in our HTML
-    const checkingElement = document.getElementById("checking");
-    const savingsElement = document.getElementById("savings");
-
-    // Convert cents into formatted dollar amounts
-    checkingElement.textContent =
-        (accounts.checking.balanceCents / 100).toLocaleString("en-US", {
-            style: "currency",
-            currency: "USD"
-        });
-
-    savingsElement.textContent =
-        (accounts.savings.balanceCents / 100).toLocaleString("en-US", {
-            style: "currency",
-            currency: "USD"
-        });
-}
-
-// Display account balances when the page loads
-renderAccounts();
-
-
-// Demo-only data until a connection to the C++ backend is designed.
-
-const transactions = [
-    {
-        id: 1001,
-        date: "2026-11-14",
-        account: "Checking",
-        type: "Deposit",
-        amountCents: 120000,
-        balanceAfterCents: 251525
-    },
-    {
-        id: 1002,
-        date: "2026-11-15",
-        account: "Checking",
-        type: "Withdrawal",
-        amountCents: -6525,
-        balanceAfterCents: 245000
-    },
-    {
-        id: 1003,
-        date: "2026-11-15",
-        account: "Savings",
-        type: "Deposit",
-        amountCents: 20000,
-        balanceAfterCents: 800000
-    }
-];
-
-let nextTransactionId = 1004;
-
-// Convert integer cents to formatted dollars
+// Convert integer cents to formatted dollars, e.g. 245000 -> "$2,450.00"
 function formatMoney(cents) {
     return (cents / 100).toLocaleString("en-US", {
         style: "currency",
@@ -73,293 +11,290 @@ function formatMoney(cents) {
     });
 }
 
-// Get the current date in YYYY-MM-DD format
-function getLocalDate() {
-    const today = new Date();
-
-    const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, "0");
-    const day = String(today.getDate()).padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
+// "+$12.00" / "-$12.00"
+function formatSignedMoney(cents) {
+    return (cents >= 0 ? "+" : "-") + formatMoney(Math.abs(cents));
 }
 
-function showFeedback(message, state) {
-    const feedback = document.getElementById("action-feedback");
-
-    feedback.textContent = message;
-    feedback.dataset.state = state;
+// 1234.5678 -> "1,234.5678 µs"
+function formatMicroseconds(us) {
+    return Number(us).toLocaleString("en-US", {
+        minimumFractionDigits: 4,
+        maximumFractionDigits: 4
+    }) + " µs";
 }
 
-// Display transaction history, newest first
-let newestFirst = true;
-function renderTransactions() {
-    const list = document.getElementById("transactions");
+// "2026-12-07T03:47:04" or "2023-05-06T00:00:00.000+02:00" -> "2026-12-07 03:47"
+function formatTimestamp(timestamp) {
+    const [date, time = ""] = timestamp.split("T");
+    const clock = time.slice(0, 5);
+    return clock && clock !== "00:00" ? `${date} ${clock}` : date;
+}
 
+function accountName(accountType) {
+    return accountType === "checking" ? "Checking" : "Savings";
+}
+
+// Same rule the server uses: positive dollars, up to two decimals.
+function isValidAmount(text) {
+    return /^\d+(\.\d{1,2})?$/.test(text) && Number(text) > 0;
+}
+
+// ---------- page state ----------
+
+let currentCustomer = null;  // last customer object returned by the server
+let newestFirst = true;      // history order
+
+const el = id => document.getElementById(id);
+
+function showMessage(elementId, message, state) {
+    const element = el(elementId);
+    element.textContent = message;
+    element.dataset.state = state || "";
+}
+
+function setButtonsDisabled(ids, disabled) {
+    for (const id of ids) {
+        el(id).disabled = disabled;
+    }
+}
+
+// ---------- rendering ----------
+
+function renderAccounts(customer) {
+    const { checking, savings } = customer.accounts;
+
+    el("checking").textContent = formatMoney(checking.balanceCents);
+    el("savings").textContent = formatMoney(savings.balanceCents);
+    el("checking-number").textContent = `Account ${checking.accountNumber}`;
+    el("savings-number").textContent = `Account ${savings.accountNumber}`;
+    el("customer-heading").textContent =
+        `Account overview · Customer #${customer.customerId}`;
+}
+
+function renderTransactions(customer) {
+    const list = el("transactions");
     list.replaceChildren();
 
-    //creates a copy of the array in the chosen order without changing the original transactions array.
-    const orderedTransactions = newestFirst
-    ? [...transactions].reverse()
-    : [...transactions];
+    const activity = newestFirst
+        ? [...customer.activity].reverse()
+        : customer.activity;
 
-for (const transaction of orderedTransactions) {
+    if (activity.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "empty";
+        empty.textContent =
+            "No deposits, withdrawals or transfers yet for this customer.";
+        list.append(empty);
+        return;
+    }
+
+    for (const transaction of activity) {
         const row = document.createElement("li");
         const description = document.createElement("span");
         const amount = document.createElement("strong");
 
         description.textContent =
-            `#${transaction.id} | ${transaction.date} | ` +
-            `${transaction.account} | ${transaction.type} | ` +
+            `#${transaction.id} | ${formatTimestamp(transaction.timestamp)} | ` +
+            `${accountName(transaction.account)} | ${transaction.action} | ` +
             `Balance: ${formatMoney(transaction.balanceAfterCents)}`;
 
-        const sign = transaction.amountCents >= 0 ? "+" : "-";
-
-        amount.textContent =
-            sign + formatMoney(Math.abs(transaction.amountCents));
+        amount.textContent = formatSignedMoney(transaction.amountCents);
+        amount.className = transaction.amountCents >= 0 ? "positive" : "negative";
 
         row.append(description, amount);
         list.append(row);
     }
 }
 
-// Display sample transactions when the page loads
-renderTransactions();
+function renderDatasetTransactions(customer) {
+    const list = el("dataset-transactions");
+    list.replaceChildren();
 
-function handleDeposit() {
-// Get the amount and selected account
-const amountInput = document.getElementById("amount");
-const accountSelect = document.getElementById("fromAccount");
-const feedback = document.getElementById("action-feedback");
+    el("dataset-transactions-summary").textContent =
+        customer.datasetTransactionCount === 0
+            ? "This customer has no card transactions in the dataset."
+            : `Showing the ${customer.datasetTransactions.length} most recent of ` +
+              `${customer.datasetTransactionCount.toLocaleString("en-US")} ` +
+              "card transactions from transactions.csv (read only).";
 
-const amount = amountInput.value.trim();
-const accountType = accountSelect.value;
+    for (const transaction of customer.datasetTransactions) {
+        const row = document.createElement("li");
+        const description = document.createElement("span");
+        const amount = document.createElement("strong");
 
-// Validate that the amount is a valid dollar amount
-if (!/^\d+(\.\d{1,2})?$/.test(amount)) {
-    showFeedback("Enter a valid amount with up to two decimal places.", "error");
-    return;
-}
+        description.textContent =
+            `#${transaction.id} | ${formatTimestamp(transaction.timestamp)} | ` +
+            transaction.category;
 
-// Convert dollars into integer cents
-const amountCents = Math.round(Number(amount) * 100);
+        if (transaction.isFraud) {
+            const flag = document.createElement("span");
+            flag.className = "fraud-flag";
+            flag.textContent = "Fraud in dataset";
+            description.append(" ", flag);
+        }
 
-if (!Number.isSafeInteger(amountCents) || amountCents <= 0 ||
-    !Number.isSafeInteger(accounts[accountType].balanceCents + amountCents)) {
-    showFeedback("Enter a valid positive deposit amount.", "error");
-    return;
-}
+        amount.textContent = formatMoney(transaction.amountCents);
 
-    // Add the deposit to the selected account
-    accounts[accountType].balanceCents += amountCents;
-
-    // Create a new transaction record
-    const newTransaction = {
-        id: nextTransactionId++,
-        date: getLocalDate(),
-        account: accountType === "checking" ? "Checking" : "Savings",
-        type: "Deposit",
-        amountCents: amountCents,
-        balanceAfterCents: accounts[accountType].balanceCents
-    };
-
-    // Add transaction to history
-    transactions.push(newTransaction);
-
-    // Update dashboard
-    renderAccounts();
-    renderTransactions();
-
-// Display confirmation
-showFeedback(
-    `Deposit successful! Added $${(amountCents / 100).toFixed(2)} to ${accountType}.`,
-    "success"
-);
-
-// Clear the amount field
-amountInput.value = "";
-}
-
-// Connect the Deposit button to the function
-function connectDepositButton() {
-    const depositButton = document.getElementById("depositBtn");
-
-    if (depositButton) {
-        depositButton.addEventListener("click", handleDeposit);
-    } else {
-        console.error("Deposit button not found.");
+        row.append(description, amount);
+        list.append(row);
     }
 }
 
-// Connect the button when the HTML is ready
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", connectDepositButton);
-} else {
-    connectDepositButton();
+function renderCustomerSearch(search) {
+    if (!search) {
+        return;
+    }
+
+    el("customer-linear-time").textContent = formatMicroseconds(search.linearUs);
+    el("customer-binary-time").textContent = formatMicroseconds(search.vectorUs);
+    el("customer-search-status").textContent =
+        `Searched ${search.listSize.toLocaleString("en-US")} transactions. ` +
+        `Averages of ${search.linearRuns} linear and ` +
+        `${search.vectorRuns} binary searches.` +
+        (search.resultsMatch ? "" : " Warning: the two searches disagreed.");
 }
 
-function handleWithdrawal() {
-    const amountInput = document.getElementById("amount");
-    const accountType = document.getElementById("fromAccount").value;
-
-    const amount = amountInput.value.trim();
-
-    // Reject invalid amounts
-    if (!/^\d+(\.\d{1,2})?$/.test(amount)) {
-        showFeedback("Enter a valid positive amount.", "error");
-        return;
-    }
-
-    const amountCents = Math.round(Number(amount) * 100);
-
-    if (!Number.isSafeInteger(amountCents) || amountCents <= 0) {
-        showFeedback("Enter a valid positive amount.", "error");
-        return;
-    }
-
-    // Check available balance
-    if (amountCents > accounts[accountType].balanceCents) {
-        showFeedback("Insufficient funds.", "error");
-        return;
-    }
-
-    // Deduct money from the selected account
-    accounts[accountType].balanceCents -= amountCents;
-
-    // Create a withdrawal transaction record
-    const newTransaction = {
-        id: nextTransactionId++,
-        date: getLocalDate(),
-        account: accountType === "checking" ? "Checking" : "Savings",
-        type: "Withdrawal",
-        amountCents: -amountCents,
-        balanceAfterCents: accounts[accountType].balanceCents
-    };
-
-// Add the withdrawal to transaction history
-    transactions.push(newTransaction);
-
-    // Update both the account balance and history
-    renderAccounts();
-    renderTransactions();
-
-
-  showFeedback(
-    `Withdrawal successful! Removed $${(amountCents / 100).toFixed(2)} from ${accountType}.`,
-    "success"
-);
-
-    amountInput.value = "";
+function renderCustomer(customer) {
+    currentCustomer = customer;
+    renderAccounts(customer);
+    renderTransactions(customer);
+    renderDatasetTransactions(customer);
+    el("customer-account-content").hidden = false;
 }
 
-// Connect Withdraw button
-document.getElementById("withdrawBtn")
-    .addEventListener("click", handleWithdrawal);
+// ---------- customer access ----------
 
-function handleTransfer() {
-    const amountInput = document.getElementById("amount");
-    const fromAccount = document.getElementById("fromAccount").value;
-    const toAccount = document.getElementById("toAccount").value;
+async function handleCustomerAccess() {
+    const raw = el("customerId").value.trim();
 
-    const amount = amountInput.value.trim();
-
-    // Validate the entered amount
-    if (!/^\d+(\.\d{1,2})?$/.test(amount)) {
-        feedback.textContent = "Enter a valid positive amount.";
+    if (!/^[1-9][0-9]*$/.test(raw) || !Number.isSafeInteger(Number(raw))) {
+        showMessage("customer-feedback",
+            "Enter a positive whole-number customer ID.", "error");
         return;
     }
 
-    const amountCents = Math.round(Number(amount) * 100);
+    setButtonsDisabled(["accessCustomerBtn"], true);
+    showMessage("customer-feedback", "Searching with C++...", "loading");
+    el("customer-search-status").textContent = "Measuring search times...";
 
-    if (!Number.isSafeInteger(amountCents) || amountCents <= 0) {
-        feedback.textContent = "Enter a valid positive amount.";
-        return;
+    try {
+        const data = await BankingApi.getCustomer(raw);
+
+        renderCustomer(data.customer);
+        renderCustomerSearch(data.search);
+        showMessage("customer-feedback",
+            `Customer #${raw} found. Showing their accounts.`, "success");
+        showMessage("action-feedback", "", "");
+    } catch (error) {
+        currentCustomer = null;
+        el("customer-account-content").hidden = true;
+        renderCustomerSearch(error.data?.search);
+        showMessage("customer-feedback", error.message, "error");
+    } finally {
+        setButtonsDisabled(["accessCustomerBtn"], false);
     }
-
-    // Validate the accounts
-    if (!accounts[fromAccount] || !accounts[toAccount]) {
-        feedback.textContent = "Select valid accounts.";
-        return;
-    }
-
-    // Prevent transfers to the same account
-    if (fromAccount === toAccount) {
-        feedback.textContent =
-            "Choose two different accounts for a transfer.";
-        return;
-    }
-
-    // Check available funds
-    if (amountCents > accounts[fromAccount].balanceCents) {
-        feedback.textContent = "Insufficient funds.";
-        return;
-    }
-
-    // Prevent unsafe integer balances
-    if (!Number.isSafeInteger(
-        accounts[toAccount].balanceCents + amountCents
-    )) {
-        feedback.textContent = "Transfer amount is too large.";
-        return;
-    }
-
-
-    // Transfer money between the accounts
-    accounts[fromAccount].balanceCents -= amountCents;
-    accounts[toAccount].balanceCents += amountCents;
-
-    const transactionDate = getLocalDate();
-
-    // Record money leaving the source account
-    const transferOut = {
-        id: nextTransactionId++,
-        date: transactionDate,
-        account: fromAccount === "checking" ? "Checking" : "Savings",
-        type: "Transfer Out",
-        amountCents: -amountCents,
-        balanceAfterCents: accounts[fromAccount].balanceCents
-    };
-
-    // Record money entering the destination account
-    const transferIn = {
-        id: nextTransactionId++,
-        date: transactionDate,
-        account: toAccount === "checking" ? "Checking" : "Savings",
-        type: "Transfer In",
-        amountCents: amountCents,
-        balanceAfterCents: accounts[toAccount].balanceCents
-    };
-
-    // Add both records to transaction history
-    transactions.push(transferOut, transferIn);
-
-    // Refresh the dashboard
-    renderAccounts();
-    renderTransactions();
-
-
-    // Display confirmation
-    feedback.textContent =
-        `Transfer successful! Moved $${(amountCents / 100).toFixed(2)} from ${fromAccount} to ${toAccount}.`;
-
-    amountInput.value = "";
 }
 
-// Connect Transfer button
-document.getElementById("transferBtn")
-    .addEventListener("click", handleTransfer);
+// ---------- deposit / withdraw / transfer ----------
 
-document.getElementById("historyOrderBtn")
-    .addEventListener("click", function () {
+const ACTION_BUTTONS = ["depositBtn", "withdrawBtn", "transferBtn"];
 
-        // Switch between newest and oldest first
-        newestFirst = !newestFirst;
+async function runBankingAction(action) {
+    if (!currentCustomer) {
+        showMessage("action-feedback", "Access a customer account first.", "error");
+        return;
+    }
 
-        // Update button text
-        this.textContent = newestFirst
-            ? "Show oldest first"
-            : "Show newest first";
+    const amount = el("amount").value.trim();
+    const from = el("fromAccount").value;
+    const to = el("toAccount").value;
+    const customerId = currentCustomer.customerId;
 
-        // Refresh transaction history
-        renderTransactions();
-    });
+    if (!isValidAmount(amount)) {
+        showMessage("action-feedback",
+            "Enter an amount greater than $0.00 with up to two decimal places.",
+            "error");
+        return;
+    }
+
+    if (action === "transfer" && from === to) {
+        showMessage("action-feedback",
+            "Choose two different accounts for a transfer.", "error");
+        return;
+    }
+
+    setButtonsDisabled(ACTION_BUTTONS, true);
+    showMessage("action-feedback", "Processing...", "loading");
+
+    try {
+        let result;
+
+        if (action === "deposit") {
+            result = await BankingApi.deposit(customerId, from, amount);
+        } else if (action === "withdraw") {
+            result = await BankingApi.withdraw(customerId, from, amount);
+        } else {
+            result = await BankingApi.transfer(customerId, from, to, amount);
+        }
+
+        renderCustomer(result.customer);
+        showMessage("action-feedback",
+            `${result.message} Saved by the C++ backend.`, "success");
+        el("amount").value = "";
+    } catch (error) {
+        showMessage("action-feedback", error.message, "error");
+    } finally {
+        setButtonsDisabled(ACTION_BUTTONS, false);
+    }
+}
+
+// ---------- connection status in the header ----------
+
+async function showConnectionStatus() {
+    const status = el("connection-status");
+
+    if (BankingApi.isOpenedAsFile()) {
+        status.textContent = "Backend not connected";
+        status.dataset.state = "error";
+        el("offline-banner").hidden = false;
+        return;
+    }
+
+    try {
+        const data = await BankingApi.getStatus();
+        status.textContent =
+            `Connected to C++ · ${data.transactions.toLocaleString("en-US")} transactions`;
+        status.dataset.state = "success";
+    } catch (error) {
+        status.textContent = "Backend not connected";
+        status.dataset.state = "error";
+        el("offline-banner").hidden = false;
+    }
+}
+
+// ---------- wire up the page ----------
+
+el("accessCustomerBtn").addEventListener("click", handleCustomerAccess);
+
+// Pressing Enter in the customer ID box works like clicking the button
+el("customerId").addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        handleCustomerAccess();
+    }
+});
+
+el("depositBtn").addEventListener("click", () => runBankingAction("deposit"));
+el("withdrawBtn").addEventListener("click", () => runBankingAction("withdraw"));
+el("transferBtn").addEventListener("click", () => runBankingAction("transfer"));
+
+el("historyOrderBtn").addEventListener("click", function () {
+    newestFirst = !newestFirst;
+    this.textContent = newestFirst ? "Show oldest first" : "Show newest first";
+
+    if (currentCustomer) {
+        renderTransactions(currentCustomer);
+    }
+});
+
+showConnectionStatus();

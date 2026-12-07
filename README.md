@@ -11,6 +11,7 @@ This project is a simulated banking application that demonstrates how different 
 
 - C++ (C++17 compiler, such as `g++` or `clang++`)
 - C++ Standard Library: `std::vector` for transaction storage and `<chrono>` for measuring execution time
+- [cpp-httplib](https://github.com/yhirose/cpp-httplib) v0.18.3 (included in `backend/third_party/`, MIT license) for the local web server
 - HTML, CSS, and JavaScript for the banking dashboard
 - Make for compiling and running the C++ program
 - Git for cloning the repository
@@ -50,17 +51,61 @@ make benchmark
 
 The benchmarks compare insertion, deletion, searching, and sorting for the four dataset sizes. Each measurement is repeated five times, and the average execution time is reported in microseconds (µs). Benchmark results are saved in CSV format.
 
-### 5. Open the banking dashboard
+### 5. Start the banking dashboard (connected to C++)
 
-On macOS:
+From the repository root, run:
 
 ```bash
-open frontend/index.html
+make serve
 ```
 
-Alternatively, open `frontend/index.html` directly in a web browser. The dashboard demonstrates checking and savings accounts, deposits, withdrawals, transfers, and transaction history using simulated data.
+This compiles the C++ server, loads `data/transactions.csv` (about 3 seconds for 1,000,000 records) and prints:
 
-The dashboard and C++ backend are not yet fully integrated and are demonstrated separately.
+```text
+Dashboard ready: http://localhost:8080
+```
+
+Open **http://localhost:8080** in a browser. Press `Ctrl+C` in the terminal to stop the server. To use another port, run `make serve PORT=8081`.
+
+> Opening `frontend/index.html` directly (double-click) shows the page, but it cannot reach the C++ backend. The dashboard shows a banner explaining how to start the server.
+
+What the dashboard does through the C++ backend:
+
+- **Banking:** enter a customer ID from the dataset (1 to 59,999) to open their checking and savings accounts. The lookup is timed with a linked-list linear search and a vector binary search. Deposits, withdrawals and transfers are validated and applied in C++ and saved to disk.
+- **Search Lab:** search all transactions by ID or amount. The page shows matching records and the measured C++ time for the linked list and the sorted vector.
+- **Benchmarks / Complexity Explorer:** show the recorded results from `make benchmark`.
+
+### 6. Where banking changes are saved
+
+The original dataset `data/transactions.csv` is **never modified**. Every deposit, withdrawal or transfer is saved in the `data/` folder:
+
+| File | Contents |
+| --- | --- |
+| `banking_journal.txt` | Source of truth. One line per operation (a transfer stores both halves together). Replayed when the server starts, so balances and history survive restarts. |
+| `banking_activity.csv` | Readable log: transaction ID, customer, account, action, amount and balance after. |
+| `banking_transactions.csv` | New transactions in the same format as `transactions.csv`, so they appear in searches. |
+| `account_balances.csv` | Snapshot of every customer's current checking and savings balances. |
+
+Each operation is written to the journal first. If that write fails, the change is undone and nothing is saved. To start over with the default balances ($2,450.00 checking, $8,000.00 savings), stop the server and run:
+
+```bash
+make reset-data
+```
+
+### API reference
+
+The server only listens on `127.0.0.1`, so it is reachable from your own computer only. POST requests use form fields (`application/x-www-form-urlencoded`), and amounts are in dollars, for example `12.50`.
+
+| Method | Endpoint | Parameters |
+| --- | --- | --- |
+| GET | `/api/status` | — |
+| GET | `/api/customers/<id>` | — |
+| POST | `/api/deposit` | `customerId`, `account` (`checking`/`savings`), `amount` |
+| POST | `/api/withdraw` | `customerId`, `account`, `amount` |
+| POST | `/api/transfer` | `customerId`, `from`, `to`, `amount` |
+| GET | `/api/search` | `mode` (`id`/`amount`), `value`, `condition` (`greater`/`exact`, amount only) |
+
+Errors return a JSON body such as `{"error":"Insufficient funds. Checking balance is $2,450.00."}` with status 400 (invalid input), 404 (not found), 422 (insufficient funds) or 500 (could not save).
 
 ## Data Structures
 
@@ -150,8 +195,12 @@ The results show that binary search is much faster than linear search on large d
 
 ```text
 banking-Algorithm-project/
-├── backend/                  # C++ source files, headers, and tests
-├── frontend/                 # HTML, CSS, and JavaScript dashboard
+├── backend/
+│   ├── include/ src/ tests/  # Data structures, algorithms, banking logic, tests
+│   ├── server/               # Web server: BankingApp + HTTP API (server.cpp)
+│   └── third_party/          # cpp-httplib (single-header HTTP library, MIT license)
+├── frontend/                 # Dashboard; js/api.js calls the C++ server
+├── data/                     # transactions.csv + saved banking activity
 ├── docs/                     # Project documentation and report
 ├── results/                  # Benchmark results and analysis
 ├── Makefile                  # Build and run commands
@@ -162,7 +211,8 @@ banking-Algorithm-project/
 ## Limitations
 
 - The project uses simulated transactions rather than real customer information.
-- The frontend and backend are not yet fully connected.
+- The server keeps all 1,000,000 transactions in a linked list and three sorted vectors (about 650 MB of memory) so the structures can be compared live.
+- Linked-list timings in the dashboard average fewer runs (at least 3) when one search takes longer than about 250 ms, so the page stays responsive. `make benchmark` gives the full five-trial measurements.
 - Binary search requires sorted data; its measured runtime does not include sorting preparation.
 - The application is intended for educational purposes and does not include production banking security, authentication, or database management.
 

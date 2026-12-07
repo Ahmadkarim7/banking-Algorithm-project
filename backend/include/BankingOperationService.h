@@ -17,7 +17,8 @@ class BankingOperationService {
 private:
     CustomerRegistry& registry;
 
-    const std::vector<Transaction>& originalTransactions;
+    [[maybe_unused]] const std::vector<Transaction>& originalTransactions;
+
 
     BankingStoragePaths paths;
 

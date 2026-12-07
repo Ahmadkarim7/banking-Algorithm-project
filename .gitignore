@@ -19,8 +19,10 @@ CMakeCache.txt
 .env
 .env.*
 !.env.example
-# Large banking datasets
+# Large banking datasets and locally saved banking activity
 /data/*.csv
+/data/banking_journal.txt
+/data/*.tmp
 
 
 banking_dsa
@@ -29,6 +31,7 @@ bank_account_test
 
 # Compiled application
 /banking_dsa
+/banking_server
 
 # Compiled test executables
 /bank_account_test

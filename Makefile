@@ -10,7 +10,7 @@ HEADERS = $(wildcard backend/include/*.h)
 
 TESTS = bank_account_test transaction_test doubly_linked_list_test data_test vector_store_test banking_generator_test algorithms_test
 
-.PHONY: all run test test-transaction test-doubly test-data test-vector test-banking-generator test-algorithms tests benchmark help clean
+.PHONY: all server serve reset-data run test test-transaction test-doubly test-data test-vector test-banking-generator test-algorithms tests benchmark help clean
 
 all: $(APP)
 
@@ -40,6 +40,30 @@ algorithms_test: backend/tests/algorithms_test.cpp $(CORE_SRC) $(HEADERS)
 
 run: $(APP)
 	./$(APP) $(DATA)
+
+# ---- Web dashboard connected to the C++ backend ----
+# make serve           -> builds the server and opens http://localhost:8080
+# make serve PORT=8081 -> use a different port
+SERVER = banking_server
+PORT ?= 8080
+SERVER_SRC = $(wildcard backend/server/*.cpp)
+SERVER_HEADERS = $(wildcard backend/server/*.h)
+
+$(SERVER): $(SERVER_SRC) $(CORE_SRC) $(HEADERS) $(SERVER_HEADERS)
+	$(CXX) $(CXXFLAGS) -O2 -pthread -I backend/server -isystem backend/third_party \
+		$(SERVER_SRC) $(CORE_SRC) -o $@
+
+server: $(SERVER)
+
+serve: $(SERVER)
+	./$(SERVER) $(DATA) $(PORT) frontend
+
+# Deletes saved deposits/withdrawals/transfers so every customer
+# starts again from the default balances. Never touches transactions.csv.
+reset-data:
+	rm -f data/banking_journal.txt data/banking_activity.csv \
+	      data/banking_transactions.csv data/account_balances.csv
+	@echo "Saved banking activity removed. Original dataset kept."
 
 test: bank_account_test
 	./bank_account_test
@@ -85,8 +109,10 @@ help:
 	@echo "make tests              Run all seven automated test suites"
 	@echo "make test-algorithms    Test Merge/Quick/Heap Sort and Binary Search"
 	@echo "make benchmark          Run the full performance benchmark"
+	@echo "make serve              Start the dashboard + C++ server at http://localhost:8080"
+	@echo "make reset-data         Delete saved banking activity (keeps transactions.csv)"
 	@echo "make run DATA=path.csv  Run the banking application with a CSV"
 	@echo "make clean              Remove compiled executables (keep CSV/results)"
 
 clean:
-	rm -f $(APP) $(TESTS) benchmark_test
+	rm -f $(APP) $(SERVER) $(TESTS) benchmark_test
