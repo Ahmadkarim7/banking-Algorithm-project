@@ -1,3 +1,4 @@
+#include <cmath>
 
 #include "DoublyLinkedList.h"
 #include <iostream>
@@ -228,4 +229,52 @@ void DoublyLinkedList::clear() {
 
 void DoublyLinkedList::printBackward() const {
     printReverse();
+}
+
+
+// Find the first transaction belonging to a customer.
+// Linear search: O(n) worst-case.
+const Transaction* DoublyLinkedList::findByCustomerId(
+    int customerId
+) const {
+    const Node* current = head_;
+
+    while (current != nullptr) {
+        if (current->data.customerId == customerId) {
+            return &current->data;
+        }
+
+        current = current->next;
+    }
+
+    return nullptr;
+}
+
+
+// Count transactions matching a purchase amount.
+// Linear scan: O(n).
+std::size_t DoublyLinkedList::countByAmount(
+    long long thresholdCents,
+    bool greaterThan
+) const {
+    std::size_t matches = 0;
+    const Node* current = head_;
+
+    while (current != nullptr) {
+        // Compare amounts using integer cents.
+        long long amountCents =
+            std::llround(current->data.amount * 100.0);
+
+        bool match = greaterThan
+            ? amountCents > thresholdCents
+            : amountCents == thresholdCents;
+
+        if (match) {
+            ++matches;
+        }
+
+        current = current->next;
+    }
+
+    return matches;
 }

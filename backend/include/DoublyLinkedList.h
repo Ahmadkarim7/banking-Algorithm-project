@@ -32,6 +32,11 @@ public:
 
     void pushBack(const Transaction& transaction);
     const Transaction* findById(int id) const;
+    const Transaction* findByCustomerId(int customerId) const;
+    std::size_t countByAmount(
+        long long thresholdCents,
+        bool greaterThan
+    ) const;
     bool removeById(int id);
 
     std::size_t size() const;

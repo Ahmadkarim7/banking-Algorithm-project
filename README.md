@@ -120,29 +120,29 @@ The following measured averages are taken from our project report. All times are
 ### Searching
 
 | Transactions | Linked List Linear Search | Vector Binary Search |
-| ---: | ---: | ---: |
-| 1,000 | 3.5500 | 0.1664 |
-| 10,000 | 41.3752 | 1.5420 |
-| 100,000 | 416.2750 | 2.1334 |
-| 1,000,000 | 4801.5000 | 2.9914 |
+|---:|---:|---:|
+| 1,000 | 3.2998 | 0.1836 |
+| 10,000 | 31.3332 | 1.7000 |
+| 100,000 | 396.5252 | 4.0000 |
+| 1,000,000 | 4548.0500 | 3.9500 |
 
 ### Sorting
 
 | Transactions | Linked List Merge Sort | Vector Merge Sort | Quick Sort | Heap Sort |
-| ---: | ---: | ---: | ---: | ---: |
-| 1,000 | 95.7418 | 253.6250 | 269.7832 | 215.6250 |
-| 10,000 | 1326.0248 | 2076.8666 | 2063.2916 | 2134.6750 |
-| 100,000 | 11088.9420 | 15289.7998 | 17078.6002 | 18612.9418 |
-| 1,000,000 | 352529.9916 | 200747.4500 | 221909.5666 | 444785.6000 |
+|---:|---:|---:|---:|---:|
+| 1,000 | 47.1336 | 121.7500 | 117.2168 | 125.5250 |
+| 10,000 | 925.4250 | 1457.1334 | 1484.7416 | 1572.8748 |
+| 100,000 | 11343.0664 | 15523.5498 | 16820.4916 | 18273.8168 |
+| 1,000,000 | 347564.6080 | 202451.4582 | 220798.9916 | 412211.2750 |
 
 ### Insertion and Deletion
 
 | Transactions | Linked List Insertion | Vector Insertion | Linked List Deletion | Vector Deletion |
-| ---: | ---: | ---: | ---: | ---: |
-| 1,000 | 0.0664 | 0.0418 | 1.6500 | 3.6916 |
-| 10,000 | 0.0332 | 0.0582 | 17.7166 | 25.1002 |
-| 100,000 | 0.0834 | 0.1334 | 286.0830 | 170.3082 |
-| 1,000,000 | 0.0584 | 0.0664 | 2585.7832 | 2102.6496 |
+|---:|---:|---:|---:|---:|
+| 1,000 | 0.0248 | 0.0082 | 1.5500 | 1.8166 |
+| 10,000 | 0.0334 | 0.1084 | 15.5168 | 23.5332 |
+| 100,000 | 0.0916 | 0.0584 | 239.9332 | 175.9916 |
+| 1,000,000 | 0.0250 | 0.0916 | 2311.5168 | 2030.1002 |
 
 The results show that binary search is much faster than linear search on large datasets when the vector is already sorted. Linked-list merge sort performed better on smaller datasets, but vector merge sort was the fastest sorting algorithm at one million transactions. Insertion times remained relatively low for both structures. These results demonstrate that algorithms with similar theoretical time complexities can have different actual execution times due to factors such as memory layout and caching.
 
@@ -171,3 +171,11 @@ banking-Algorithm-project/
 [Final Project Report](docs/Project_Report.pdf)
 
 The report contains the project objectives, system architecture, algorithm pseudocode, time complexity analysis, experimental results, challenges, and team reflections.
+
+## Algorithm Performance Results
+
+We tested our sorting and searching algorithms using 1,000,000 simulated banking transactions. The chart below compares their average execution times in microseconds (us).
+
+![Banking DSA Performance Charts](results/Banking_DSA_Charts.png)
+
+For detailed benchmark results and time-complexity explanations, see [Performance Analysis](results/analysis.md).
